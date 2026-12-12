@@ -5,6 +5,8 @@ Created by Kato / 果糖 · QNX Global Hackathon 2026 · Developer Tooling & Hos
 
 **Fast is not enough. Every deadline matters.** Reproduce timing failures on QNX, inspect the cause, and catch regressions before release. Replay identical inputs through a fixed-priority and a priority-inheriting channel. Then instrument your own C or C++ program with the small, independent Deadline Lens SDK and carry its evidence into the next build.
 
+[Browser demo](https://takkaspringer.github.io/deadline-lens/) ? [English Codelab](https://takkaspringer.github.io/deadline-lens/docs/codelab-en.html) ? [???Codelab](https://takkaspringer.github.io/deadline-lens/docs/codelab-ja.html)
+
 [Screenshot](captures/rc2-sdk-comparison.png) · [Demo video](submission/VIDEO-RC.md) · [QNX source map](docs/qnx-technologies.md) · [Measurements](evidence/rc2/README.md) · [SDK](docs/instrumentation.md) · [English Codelab](docs/codelab-en.html) · [License](LICENSE)
 
 The separate native IPC sample measured 36 to 0 deadline misses with inheritance in QNX 8.0.0 on QEMU. The independent periodic sensor measured 0 to 15 misses when CPU work was added. These measurements describe a single-vCPU VM. Kernel traces and physical-target timings remain unverified.

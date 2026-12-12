@@ -5,6 +5,8 @@ Created by Kato / 果糖 · QNX Global Hackathon 2026 · Developer Tooling & Hos
 
 **速さだけでは、間に合わない。** QNXの期限超過を再現し、原因を調べ、次のビルドの性能悪化を検出します。固定優先度と優先度継承の比較に加え、独自の計測SDKで自分のC/C++プログラムも分析できます。
 
+[Browser demo](https://takkaspringer.github.io/deadline-lens/) ? [English Codelab](https://takkaspringer.github.io/deadline-lens/docs/codelab-en.html) ? [???Codelab](https://takkaspringer.github.io/deadline-lens/docs/codelab-ja.html)
+
 ## 起動
 
 - **Windowsライブ版。** ライセンスを設定したQNX SDP 8.0とWindows版QEMUを用意します。確認環境はNode.js 22.23.4、GCC 12.2.0、QEMU 10.2.0 TCG（x86-64、1 vCPU、256 MiB、ゲストネットワークなし）です。`node tools/start-live.mjs --sdp <qnx800の場所> --qemu <QEMUの場所>` を実行し、`http://127.0.0.1:4197/` を開きます。QEMUのフォルダには `qemu-system-x86_64.exe` と `share` が必要です。ライセンス格納先が標準以外なら `--configuration <場所>`、ポート競合時は `--port <番号>` を指定します。終了は `Ctrl+C` です。
