@@ -5,7 +5,7 @@ Created by Kato / 果糖 · QNX Global Hackathon 2026 · Developer Tooling & Hos
 
 **速さだけでは、間に合わない。** QNXの期限超過を再現し、原因を調べ、次のビルドの性能悪化を検出します。固定優先度と優先度継承の比較に加え、独自の計測SDKで自分のC/C++プログラムも分析できます。
 
-[Browser demo](https://takkaspringer.github.io/deadline-lens/) ? [English Codelab](https://takkaspringer.github.io/deadline-lens/docs/codelab-en.html) ? [???Codelab](https://takkaspringer.github.io/deadline-lens/docs/codelab-ja.html)
+[Browser demo](https://takkaspringer.github.io/deadline-lens/) · [English Codelab](https://takkaspringer.github.io/deadline-lens/docs/codelab-en.html) · [日本語Codelab](https://takkaspringer.github.io/deadline-lens/docs/codelab-ja.html) · [紹介動画（YouTube）](https://youtu.be/jLJreM3HHSQ)
 
 ## 起動
 

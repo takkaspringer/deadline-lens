@@ -5,7 +5,7 @@ Created by Kato / 果糖 · QNX Global Hackathon 2026 · Developer Tooling & Hos
 
 **Fast is not enough. Every deadline matters.** Reproduce timing failures on QNX, inspect the cause, and catch regressions before release. Replay identical inputs through a fixed-priority and a priority-inheriting channel. Then instrument your own C or C++ program with the small, independent Deadline Lens SDK and carry its evidence into the next build.
 
-[Browser demo](https://takkaspringer.github.io/deadline-lens/) ? [English Codelab](https://takkaspringer.github.io/deadline-lens/docs/codelab-en.html) ? [???Codelab](https://takkaspringer.github.io/deadline-lens/docs/codelab-ja.html)
+[Browser demo](https://takkaspringer.github.io/deadline-lens/) · [English Codelab](https://takkaspringer.github.io/deadline-lens/docs/codelab-en.html) · [日本語Codelab](https://takkaspringer.github.io/deadline-lens/docs/codelab-ja.html) · [YouTube demo](https://youtu.be/jLJreM3HHSQ)
 
 [Screenshot](captures/rc2-sdk-comparison.png) · [Demo video](submission/VIDEO-RC.md) · [QNX source map](docs/qnx-technologies.md) · [Measurements](evidence/rc2/README.md) · [SDK](docs/instrumentation.md) · [English Codelab](docs/codelab-en.html) · [License](LICENSE)
 

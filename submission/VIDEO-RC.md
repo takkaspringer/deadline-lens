@@ -10,6 +10,6 @@ Deadline Lens — Reproduce and Diagnose Real-Time Deadline Misses on QNX 8.0
 **Description**  
 Fast is not enough. Every deadline matters. Deadline Lens helps developers reproduce timing failures on QNX, inspect individual inputs, compare fixes and gate later builds. The video also shows how to import traces from a separately built QNX application using the Deadline Lens Instrumentation SDK. Includes English and Japanese captions. Created by Kato / 果糖.
 
-Fill in the approved repository, Codelab and static demo links after publication. Enable English captions and check both subtitle tracks in playback before submitting the Devpost entry.
+[Watch the public video](https://youtu.be/jLJreM3HHSQ) with English and Japanese captions. Try the [browser demo](https://takkaspringer.github.io/deadline-lens/), follow the [English Codelab](https://takkaspringer.github.io/deadline-lens/docs/codelab-en.html) or [Japanese Codelab](https://takkaspringer.github.io/deadline-lens/docs/codelab-ja.html), and view the [source repository](https://github.com/takkaspringer/deadline-lens).
 
 [Official rules](https://qnx.devpost.com/rules)

@@ -25,7 +25,7 @@ A Windows Node.js controller builds the guest with QNX SDP 8.0 and runs it in QE
 
 On QNX 8.0.0 in single-vCPU QEMU, our independent periodic sensor went from 0/120 to 15/120 deadline misses after adding a 12 ms CPU workload. Work p99 rose from 0.022 to 12.021 ms. The separate native IPC service went from 36/36 to 0/36 misses with priority inheritance. IPC p99 fell from 13.112 to 0.343 ms, and with 36 samples that statistic is the observed maximum.
 
-The restored live lab repeated the 10 ms deadline and 12 ms contention experiment. With fixed priority first, its fixed and inheriting arms recorded 120/120 and 1/120 misses and IPC p99 of 12.726 and 0.415 ms. In the reverse order, the same policies recorded 120/120 and 0/120 misses and IPC p99 of 12.495 and 0.347 ms. A fixed-priority miss remained in the idle control after a late wake. A separate strict gate correctly failed two like-for-like sensor captures when one missed its deadline, retaining exit code 2. The dedicated child recovered in all five trials, with a median of 19.239 ms. The [raw evidence](../evidence/rc2/README.md) includes these runs and separate SDK overhead samples.
+The restored live lab repeated the 10 ms deadline and 12 ms contention experiment. With fixed priority first, its fixed and inheriting arms recorded 120/120 and 1/120 misses and IPC p99 of 12.726 and 0.415 ms. In the reverse order, the same policies recorded 120/120 and 0/120 misses and IPC p99 of 12.495 and 0.347 ms. A fixed-priority miss remained in the idle control after a late wake. A separate strict gate correctly failed two like-for-like sensor captures when one missed its deadline, retaining exit code 2. The dedicated child recovered in all five trials, with a median of 19.239 ms. The [raw evidence](https://github.com/takkaspringer/deadline-lens/blob/9870286af3f8e53e412415c005b3a90fb9894fa6/evidence/rc2/README.md) includes these runs and separate SDK overhead samples.
 
 The reported timings apply to the tested VM. The timeline uses application events. Kernel trace capture, physical QNX timing and the optional M5StickC PLUS2 hardware remain unverified.
 
@@ -33,10 +33,12 @@ The reported timings apply to the tested VM. The timeline uses application event
 
 The C and C++ instrumentation examples share a versioned file format. Export runs after the timed section. Missing events stay visible, and the gate distinguishes bad input, incompatible conditions, insufficient data and regression. The ten-lesson Codelab moves from a first periodic task to native IPC, recovery and applying the SDK to another app. Deadline Lens complements QNX analysis tools with repeatable experiments, training and regression checks. Generative AI assisted the development, tests and documentation. Runtime diagnosis uses explicit rules and recorded measurements.
 
-Inspect [native IPC and channel policies](../native/guest/deadline_lens.c#L283), [standalone IPC service](../sdk/examples/ipc_control.c#L34), [monotonic SDK clock](../sdk/deadline_lens.c#L13) and [recovery requests](../qnx-draft/recovery_lab.c#L97).
+Inspect [native IPC and channel policies](https://github.com/takkaspringer/deadline-lens/blob/9870286af3f8e53e412415c005b3a90fb9894fa6/native/guest/deadline_lens.c#L283), [standalone IPC service](https://github.com/takkaspringer/deadline-lens/blob/9870286af3f8e53e412415c005b3a90fb9894fa6/sdk/examples/ipc_control.c#L34), [monotonic SDK clock](https://github.com/takkaspringer/deadline-lens/blob/9870286af3f8e53e412415c005b3a90fb9894fa6/sdk/deadline_lens.c#L13) and [recovery requests](https://github.com/takkaspringer/deadline-lens/blob/9870286af3f8e53e412415c005b3a90fb9894fa6/qnx-draft/recovery_lab.c#L97).
 
 **Built with.** QNX SDP 8.0, QEMU, C, C++, Node.js, JavaScript, HTML, and CSS.
 
 ## What’s next
 
 Run the same reproducible capsule workflow on a physical QNX target and correlate application timestamps with a bounded kernel capture. The M5StickC PLUS2 input accessory has a board-target build and can be tested independently of the Windows/QNX workflow.
+
+[Source repository](https://github.com/takkaspringer/deadline-lens) · [Browser demo](https://takkaspringer.github.io/deadline-lens/) · [Video](https://youtu.be/jLJreM3HHSQ) · [English Codelab](https://takkaspringer.github.io/deadline-lens/docs/codelab-en.html) · [日本語Codelab](https://takkaspringer.github.io/deadline-lens/docs/codelab-ja.html)
