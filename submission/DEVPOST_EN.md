@@ -3,7 +3,7 @@
 **Created by Kato / 果糖**  
 Category: Developer Tooling & Host Tools
 
-**Elevator pitch.** Deadline Lens helps developers reproduce, inspect, diagnose, compare, and prevent real-time timing regressions using QNX.
+**Elevator pitch.** Deadline Lens helps QNX engineers reproduce timing failures, inspect their causes, compare fixes and detect performance regressions. Try the recorded browser demo or build the native lab and instrument your own C/C++ app.
 
 ## Inspiration
 
@@ -23,12 +23,22 @@ A Windows Node.js controller builds the guest with QNX SDP 8.0 and runs it in QE
 
 ## Results and limits
 
-On QNX 8.0.0 in single-vCPU QEMU, the earlier built-in runs with a 10 ms deadline and 12 ms of CPU contention measured 120→1 misses in both run orders, and IPC p99 fell from 12.646 to 0.401 ms and from 12.470 to 0.351 ms. The remaining misses began after the client had already woken late. RC2's separate periodic sensor had 0 and 1 misses without load and 15 and 16 with load across two orderings, out of 120 scheduled inputs in each run. The independent IPC service recorded 36→0 misses, with the IPC sample maximum falling from 13.112 to 0.343 ms. The strict gate detected a deadline miss when comparing two same-condition idle sensor captures. The recovery probe measured a median of 19.239 ms across five repeats. These results describe the tested VM, and the timeline shows application events.
+On QNX 8.0.0 in single-vCPU QEMU, our independent periodic sensor went from 0/120 to 15/120 deadline misses after adding a 12 ms CPU workload. Work p99 rose from 0.022 to 12.021 ms. The separate native IPC service went from 36/36 to 0/36 misses with priority inheritance. IPC p99 fell from 13.112 to 0.343 ms, and with 36 samples that statistic is the observed maximum.
+
+The restored live lab repeated the 10 ms deadline and 12 ms contention experiment. With fixed priority first, its fixed and inheriting arms recorded 120/120 and 1/120 misses and IPC p99 of 12.726 and 0.415 ms. In the reverse order, the same policies recorded 120/120 and 0/120 misses and IPC p99 of 12.495 and 0.347 ms. A fixed-priority miss remained in the idle control after a late wake. A separate strict gate correctly failed two like-for-like sensor captures when one missed its deadline, retaining exit code 2. The dedicated child recovered in all five trials, with a median of 19.239 ms. The [raw evidence](https://github.com/takkaspringer/deadline-lens/blob/9870286af3f8e53e412415c005b3a90fb9894fa6/evidence/rc2/README.md) includes these runs and separate SDK overhead samples.
+
+The reported timings apply to the tested VM. The timeline uses application events. Kernel trace capture, physical QNX timing and the optional M5StickC PLUS2 hardware remain unverified.
 
 ## What we built and learned
 
-The C and C++ instrumentation examples share a versioned file format. Export runs after the timed section. Missing events stay visible, and the gate distinguishes bad input, incompatible conditions, insufficient data and regression. The ten-lesson Codelab moves from a first periodic task to native IPC, recovery and applying the SDK to another app. Generative AI assisted the development, tests and documentation. Runtime diagnosis uses explicit rules and recorded measurements.
+The C and C++ instrumentation examples share a versioned file format. Export runs after the timed section. Missing events stay visible, and the gate distinguishes bad input, incompatible conditions, insufficient data and regression. The ten-lesson Codelab moves from a first periodic task to native IPC, recovery and applying the SDK to another app. Deadline Lens complements QNX analysis tools with repeatable experiments, training and regression checks. Generative AI assisted the development, tests and documentation. Runtime diagnosis uses explicit rules and recorded measurements.
+
+Inspect [native IPC and channel policies](https://github.com/takkaspringer/deadline-lens/blob/9870286af3f8e53e412415c005b3a90fb9894fa6/native/guest/deadline_lens.c#L283), [standalone IPC service](https://github.com/takkaspringer/deadline-lens/blob/9870286af3f8e53e412415c005b3a90fb9894fa6/sdk/examples/ipc_control.c#L34), [monotonic SDK clock](https://github.com/takkaspringer/deadline-lens/blob/9870286af3f8e53e412415c005b3a90fb9894fa6/sdk/deadline_lens.c#L13) and [recovery requests](https://github.com/takkaspringer/deadline-lens/blob/9870286af3f8e53e412415c005b3a90fb9894fa6/qnx-draft/recovery_lab.c#L97).
+
+**Built with.** QNX SDP 8.0, QEMU, C, C++, Node.js, JavaScript, HTML, and CSS.
 
 ## What’s next
 
 Run the same reproducible capsule workflow on a physical QNX target and correlate application timestamps with a bounded kernel capture. The M5StickC PLUS2 input accessory has a board-target build and can be tested independently of the Windows/QNX workflow.
+
+[Source repository](https://github.com/takkaspringer/deadline-lens) · [Browser demo](https://takkaspringer.github.io/deadline-lens/) · [Video](https://youtu.be/jLJreM3HHSQ) · [English Codelab](https://takkaspringer.github.io/deadline-lens/docs/codelab-en.html) · [日本語Codelab](https://takkaspringer.github.io/deadline-lens/docs/codelab-ja.html)

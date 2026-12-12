@@ -1,5 +1,7 @@
 # Deadline Lens — Real-Time Sports Lab
 
+[Browser demo](https://takkaspringer.github.io/deadline-lens/) · [English Codelab](https://takkaspringer.github.io/deadline-lens/docs/codelab-en.html) · [日本語Codelab](https://takkaspringer.github.io/deadline-lens/docs/codelab-ja.html) · [YouTube demo](https://youtu.be/jLJreM3HHSQ)
+
 **Award Edition · 0.3.0-rc.2**  
 Created by Kato / 果糖 · QNX Global Hackathon 2026 · Developer Tooling & Host Tools
 

@@ -26,3 +26,11 @@ QNX 8.0.0、QEMU 1 vCPU、期限10 ms、競合CPU負荷12 msの従来の実験�
 ## 学び方
 
 10レッスンの日英Codelabで、周期処理、計測コードの追加、期限超過の診断、再計測、CI、専用サーバーの復旧を順に試せます。生成AIは開発・検証・資料作成を支援しました。製品内の診断は明示したルールと観測データに基づきます。
+
+## 復元版の計測
+
+復元ソースのライブ比較では、固定先行で120/120→1/120件（IPC p99は12.726→0.415 ms）、継承先行で120/120→0/120件（12.495→0.347 ms）でした。無負荷対照にも起床遅延による超過が1件ありました。独立IPCの36標本でのp99は観測最大値です。同一条件のセンサー性能ゲートの不合格（終了コード2）も生データと一緒に保存しています。QEMU上の計測であり、物理QNXターゲットの性能、カーネルトレース取得、M5StickC PLUS2の実機動作は未検証です。
+
+ソースの[ネイティブIPCとチャネル設定](https://github.com/takkaspringer/deadline-lens/blob/9870286af3f8e53e412415c005b3a90fb9894fa6/native/guest/deadline_lens.c#L283)、[独立IPC](https://github.com/takkaspringer/deadline-lens/blob/9870286af3f8e53e412415c005b3a90fb9894fa6/sdk/examples/ipc_control.c#L34)、[SDKの単調時計](https://github.com/takkaspringer/deadline-lens/blob/9870286af3f8e53e412415c005b3a90fb9894fa6/sdk/deadline_lens.c#L13)、[復旧要求](https://github.com/takkaspringer/deadline-lens/blob/9870286af3f8e53e412415c005b3a90fb9894fa6/qnx-draft/recovery_lab.c#L97)、[実測ログ](https://github.com/takkaspringer/deadline-lens/blob/9870286af3f8e53e412415c005b3a90fb9894fa6/evidence/rc2/README.md)を参照できます。
+
+[Source repository](https://github.com/takkaspringer/deadline-lens) · [Browser demo](https://takkaspringer.github.io/deadline-lens/) · [Video](https://youtu.be/jLJreM3HHSQ) · [English Codelab](https://takkaspringer.github.io/deadline-lens/docs/codelab-en.html) · [日本語Codelab](https://takkaspringer.github.io/deadline-lens/docs/codelab-ja.html)
