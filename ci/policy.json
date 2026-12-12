@@ -1,0 +1,11 @@
+{
+  "schema": "deadline-lens/quality-policy/v1",
+  "minimumSamples": 24,
+  "rules": {
+    "ipcP50Us": {"max": 1000, "absoluteTolerance": 100, "relativeTolerance": 0.10},
+    "ipcP95Us": {"max": 1300, "absoluteTolerance": 150, "relativeTolerance": 0.15},
+    "ipcP99Us": {"max": 1600, "absoluteTolerance": 200, "relativeTolerance": 0.20, "minimumSamples": 24},
+    "elapsedMaxUs": {"max": 10000},
+    "missRate": {"max": 0}
+  }
+}

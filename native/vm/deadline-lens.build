@@ -1,0 +1,17 @@
+[virtual=x86_64,multiboot] boot = {
+    startup-x86 -D 8250
+    PATH=/proc/boot LD_LIBRARY_PATH=/proc/boot procnto-smp-instr
+}
+[+script] lens-start = {
+    SYSNAME=nto
+    devc-ser8250 -E -F -b115200 -I8192 3f8,4 &
+    reopen /dev/ser1 10.0
+    deadline_lens
+}
+/usr/lib/ldqnx-64.so.2=ldqnx-64.so.2
+libc.so
+libgcc_s.so.1
+libsecpol.so.1
+devc-ser8250
+[perms=0755] deadline_lens=./deadline_lens
+[perms=0755] recovery_lab=./recovery_lab

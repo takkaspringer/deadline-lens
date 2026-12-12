@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0a121f">
+  <title>Deadline Lens — Real-Time Sports Lab</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body data-edition="local">
+  <header class="topbar">
+    <a class="brand" href="#home" data-view="home" aria-label="Deadline Lens home" data-t-label="homeLabel"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>DEADLINE<span class="accent"> LENS</span><small>REAL-TIME SPORTS LAB</small></span></a>
+    <nav aria-label="Workspace" data-t-label="workspaceLabel"><button class="tab" data-view="relay" data-t="arenaNav">Sports Arena</button><button class="tab" data-view="lab" data-t="labNav">Real-Time Lab</button><button class="tab" data-view="guide" data-t="learnNav">Learning Center</button><button class="tab demo-tab" data-view="demo" data-t="demoNav">Judge Demo</button></nav>
+    <div class="top-actions"><span id="connection" role="status" class="signal"><i></i><span>Starting QNX</span></span><button id="language" class="ghost" lang="ja">日本語</button></div>
+  </header>
+  <main>
+    <section id="home" class="view">
+      <div class="launch-hero">
+        <div class="launch-copy">
+          <h1>DEADLINE<br><em>LENS</em></h1>
+          <span class="launch-subtitle" data-t="launchSubtitle">Real-Time Sports Lab</span>
+          <p data-t="launchIntro">Race the clock in the arena, then use the same inputs to see what priority inheritance changes on QNX.</p>
+          <div class="row"><button class="primary" data-view="relay" data-t="enterArena">Enter the arena</button><button class="ghost" data-view="demo" data-t="demoNav">Judge Demo</button></div>
+        </div>
+        <p class="launch-credit">Created by Kato / 果糖</p>
+      </div>
+      <div class="launch-areas">
+        <button class="entry-card" data-view="relay"><strong data-t="arenaNav">Sports Arena</strong><small data-t="areaArena">Solo, relay and timing practice</small><span aria-hidden="true">↗</span></button>
+        <button class="entry-card" data-view="lab"><strong data-t="labNav">Real-Time Lab</strong><small data-t="areaLab">Measure and replay QNX scheduling</small><span aria-hidden="true">↗</span></button>
+        <button class="entry-card" data-view="guide"><strong data-t="learnNav">Learning Center</strong><small data-t="areaLearn">Explore deadlines and native IPC</small><span aria-hidden="true">↗</span></button>
+      </div>
+      <div class="row home-tools"><button class="ghost" id="fullscreen" data-t="fullscreen">Fullscreen</button><label><input type="checkbox" id="reduce-motion"><span data-t="reduceMotion">Reduce motion</span></label></div>
+    </section>
+    <section id="lab" class="view" hidden>
+      <header class="hero">
+        <div><p class="eyebrow">QNX · DEVELOPER TOOLING</p><h1 data-t="labTitle">Real-Time Sports Lab</h1><p class="intro" data-t="labIntro">Replay the same inputs on QNX and see what priority inheritance changes.</p></div>
+        <dl class="target"><div><dt data-t="target">Target</dt><dd id="os">QNX —</dd></div><div><dt data-t="compiler">Toolchain</dt><dd id="compiler">x86_64 —</dd></div><div><dt data-t="transport">Transport</dt><dd>QEMU / COM1</dd></div></dl>
+      </header>
+      <p id="notice" class="notice" role="alert" hidden></p>
+      <form id="controls" class="panel controls">
+        <div class="section-head"><div><h2 data-t="conditions">Experiment conditions</h2><p data-t="paired">Both runs use the same input, CPU load and FIFO priorities.</p></div><button id="reconnect" class="ghost" type="button" data-t="reconnect" hidden>Reconnect QNX</button></div>
+        <div class="fields">
+          <label><span data-t="period">Period</span><div class="input"><input id="periodUs" type="number" min="5" max="100" value="10" step="0.1" required><span>ms</span></div></label>
+          <label><span data-t="load">Medium CPU burst</span><div class="input"><input id="loadUs" type="number" min="0" max="20" value="12" step="0.1" required><span>ms</span></div></label>
+          <label><span data-t="priority">High priority</span><div class="input"><input id="high" type="number" min="3" max="63" value="12" required><span>FIFO</span></div></label>
+          <label><span data-t="sampleCount">Fixed samples</span><div class="input"><input id="count" type="number" min="1" max="80" value="24" required><span>n</span></div></label>
+          <label><span data-t="source">Input source</span><select id="source"><option value="fixed" data-t="fixedInput">Fixed benchmark</option><option value="demo" data-t="demoInput">Fixed relay replay</option><option value="recorded" data-t="recordedInput" disabled>Recorded relay</option></select></label>
+        </div>
+        <div class="control-actions"><span id="priorities" class="muted">LOW 10 / MID 11 / HIGH 12</span><button type="button" id="saved-example" class="ghost" data-t="savedExample">Load saved QNX run</button><button type="button" id="save" class="ghost" data-t="save">Save conditions</button><button id="run" type="submit" class="primary" disabled><span aria-hidden="true">▶</span> <span data-t="run">Run A/B comparison</span></button><button type="button" id="cancel" class="ghost" data-t="cancelRun" hidden>Cancel experiment</button></div>
+      </form>
+      <section class="results" aria-labelledby="compare-title">
+        <div class="section-head"><div><h2 id="compare-title" data-t="comparison">QNX comparison</h2><p id="run-status" role="status"></p></div><div class="row"><label class="sr" for="metric" data-t="metric">Metric</label><label class="sr" for="chart-type" data-t="chartType">Chart</label><select id="chart-type"><option value="series" data-t="timeSeries">Time series</option><option value="histogram" data-t="histogram">Histogram</option></select><select id="metric"><option value="ipcUs" data-t="ipc">IPC response</option><option value="wakeDelayUs" data-t="wake">Wake latency</option><option value="workUs" data-t="work">Processing time</option><option value="jitterUs" data-t="jitter">Jitter</option></select><button class="ghost" id="csv" type="button" disabled data-t="csv">Export CSV</button><button class="ghost" id="json" type="button" disabled data-t="exportJson">Export JSON</button><button class="ghost" id="import" type="button" data-t="importRun">Import JSON</button><input id="import-file" type="file" accept=".json,application/json" hidden></div></div>
+        <div id="experiment-meta" class="experiment-meta" hidden></div>
+        <p class="muted quantile-note" data-t="quantileNote">p99 uses nearest rank. With the supported sample counts it equals the maximum. Compare repeated runs before drawing conclusions about tail latency.</p>
+        <div class="split">
+          <article class="panel result fixed"><div class="card-head"><span class="tag">A</span><h3 data-t="fixed">Fixed priority</h3><span class="count" id="fixed-count">0 n</span></div><div class="kpis"><div><span>p99</span><strong id="fixed-p99">—</strong></div><div><span data-t="misses">Deadline misses</span><strong id="fixed-miss">—</strong></div></div><canvas id="fixed-chart" aria-label="Fixed priority measurements" data-t-label="fixedChartLabel"></canvas><div id="fixed-stats" class="stats"></div></article>
+          <article class="panel result inherit"><div class="card-head"><span class="tag">B</span><h3 data-t="inherit">Priority inheritance</h3><span class="count" id="inherit-count">0 n</span></div><div class="kpis"><div><span>p99</span><strong id="inherit-p99">—</strong></div><div><span data-t="misses">Deadline misses</span><strong id="inherit-miss">—</strong></div></div><canvas id="inherit-chart" aria-label="Priority inheritance measurements" data-t-label="inheritChartLabel"></canvas><div id="inherit-stats" class="stats"></div></article>
+        </div>
+        <p id="interpretation" class="interpretation"></p>
+      </section>
+      <section class="panel timeline" aria-labelledby="time-title">
+        <div class="section-head"><div><h2 id="time-title" data-t="timeline">Scheduler timeline</h2><p data-t="timelineHint">Guest monotonic timestamps relative to the scheduled release. Slow playback changes display time only.</p></div><output id="sample-index">—</output></div>
+        <div class="replay-controls"><button id="play" class="ghost" data-t="slow" disabled>Slow play</button><button id="prev" class="ghost" aria-label="Previous sample" data-t-label="previousSample" disabled>−</button><button id="next" class="ghost" aria-label="Next sample" data-t-label="nextSample" disabled>+</button><input aria-label="Replay sample" data-t-label="replaySample" id="scrub" type="range" min="0" max="0" value="0" disabled><button id="next-miss" class="ghost" data-t="nextMiss" disabled>Next miss</button></div>
+        <p class="timeline-key muted" data-t="legend">Faint bars = waiting or blocked · Solid bars = running · Dashed orange = deadline</p>
+        <div class="split">
+          <div><h3><span class="a">A</span> <span data-t="fixed">Fixed priority</span></h3><canvas id="fixed-lanes" aria-label="Fixed priority thread timeline" data-t-label="fixedLanesLabel"></canvas><div id="fixed-detail" class="detail"></div></div>
+          <div><h3><span class="b">B</span> <span data-t="inherit">Priority inheritance</span></h3><canvas id="inherit-lanes" aria-label="Inherited priority thread timeline" data-t-label="inheritLanesLabel"></canvas><div id="inherit-detail" class="detail"></div></div>
+        </div>
+      </section>
+    </section>
+    <section id="relay" class="view" hidden>
+      <header class="hero relay-hero"><div><h1 data-t="arenaNav">Sports Arena</h1><p class="intro" data-t="arenaIntro">At this sports lab, a clean handoff depends on you and the system handling it.</p></div><span class="mode-badge" id="arena-source"></span></header>
+      <div class="arena-setup panel">
+        <p><a href="../" data-t="workbenchLink">Return to the Developer Workbench</a></p>
+        <div class="mode-select" role="group" aria-label="Game mode" data-t-label="gameMode"><button type="button" class="ghost" data-mode="solo" data-t="solo">Solo Challenge</button><button type="button" class="ghost" data-mode="relay" data-t="relayMode">2 Player Relay</button><button type="button" class="ghost" data-mode="training" data-t="training">Training</button></div>
+        <div class="row arena-options"><label><span data-t="difficulty">Difficulty</span><select id="difficulty"><option value="easy" data-t="easy">Easy</option><option value="standard" data-t="standard" selected>Standard</option><option value="expert" data-t="expert">Expert</option></select></label><label><span data-t="volume">Volume</span><input type="range" min="0" max="100" value="28" id="volume"></label><button id="mute" class="ghost" data-t="mute">Mute</button></div>
+        <div class="row arena-options"><label><span data-t="arenaLength">Round length</span> <select id="arena-length"><option value="30">30 s</option><option value="60">60 s</option></select></label><label><input type="checkbox" id="arena-exhibit"> <span data-t="arenaExhibit">Exhibition · return to ready after 12 s</span></label></div>
+        <p id="arena-help" class="muted"></p>
+      </div>
+      <div class="panel arena">
+        <div class="scoreboard">
+          <div class="player p1"><span data-t="player1">Player 1</span><strong id="score1">0</strong><kbd>A</kbd></div>
+          <div class="cue"><span id="relay-clock">0.0 / 36.0 s</span><strong id="cue" aria-live="off">READY</strong><p id="relay-message" role="status"></p></div>
+          <div class="player p2"><span data-t="player2">Player 2</span><strong id="score2">0</strong><kbd>L</kbd></div>
+        </div>
+        <div class="hit-pad"><button class="pad pad-one" id="hit-one" type="button" disabled><kbd>A</kbd><span data-t="p1Hit">P1 · Handoff</span></button><button class="pad pad-two" id="hit-two" type="button" disabled><kbd>L</kbd><span data-t="p2Hit">P2 · Handoff</span></button></div>
+        <div class="row relay-actions"><button id="race-start" class="primary" data-t="raceStart" disabled>Start relay</button><button id="race-pause" class="ghost" data-t="pause" disabled>Pause</button><button id="race-stop" class="ghost" data-t="raceStop" disabled>End relay</button><button id="race-replay" class="ghost" data-t="raceReplay" disabled>Compare this recording</button></div>
+        <canvas id="stadium" aria-hidden="true"></canvas>
+        <div class="course"><progress id="race-progress" value="0" max="36" aria-label="Course progress" data-t-label="courseProgress"></progress></div>
+      </div>
+      <section class="panel arena-result" id="game-result" hidden><div class="section-head"><div><h2 data-t="resultTitle">Finish report</h2><p id="result-note"></p></div><strong id="game-rank">—</strong></div><dl id="game-stats"></dl><p id="game-goal"></p><div class="row"><button id="retry" class="primary" data-t="retry">Retry</button><button id="train-next" class="ghost" data-t="trySolo">Try Solo Challenge</button><button id="ghost-play" class="ghost" data-t="ghostPlay" hidden>Show last best ghost</button></div></section>
+      <section id="game-technical" class="panel" hidden><h2 data-t="technicalTitle">Technical result</h2><p data-t="technicalHint">Player timing is measured against the course cue. Guest IPC, wake latency and deadlines are measured separately.</p><dl id="technical-values"></dl></section>
+      <details class="panel history" id="history"><summary data-t="historyTitle">Session & personal records</summary><ul id="game-history"></ul><button class="ghost" id="reset-session" data-t="resetSession">Clear session scores</button></details>
+      <section class="panel relay-events"><div class="section-head"><div><h2 data-t="recent">Recent handoffs</h2><p data-t="recentHint">Input offset uses the host clock. The QNX event and internal durations use the guest clock.</p></div></div><div id="race-rows" class="event-list"></div></section>
+    </section>
+    <section id="guide" class="view" hidden>
+      <header class="hero"><div><h1 data-t="learnNav">Learning Center</h1><p class="intro" data-t="learnIntro">Explore scheduling with a small model, then inspect the same mechanism on QNX.</p></div></header>
+      <div class="panel guide"><h2 data-t="guideTitle">Why a deadline can slip</h2><p data-t="guide4"></p><ol><li data-t="guide1"></li><li data-t="guide2"></li><li data-t="guide3"></li></ol>
+        <div class="lesson"><span class="mode-badge" data-t="simulation">SIMULATION</span><div class="row"><label><span data-t="lessonLoad">Middle task</span><input id="lesson-load" type="range" min="0" max="18" value="12"><output id="lesson-value"></output></label><label><input id="lesson-inherit" type="checkbox"> <span data-t="inherit">Priority inheritance</span></label></div><div class="lesson-track" id="lesson-track"></div><p id="lesson-result" role="status"></p></div>
+        <details><summary data-t="technologyTitle">QNX technology and applications</summary><p data-t="technologyText"></p><p data-t="applicationText"></p></details>
+        <button class="primary" id="lesson-show" data-t="openEvidence">Inspect recorded QNX data</button>
+      </div>
+    </section>
+    <section id="demo" class="view" hidden>
+      <header class="hero"><div><h1 data-t="demoNav">Judge Demo</h1><p class="intro" data-t="demoIntro">A short walkthrough of the handoff, the native IPC trace and the developer workflow.</p></div><span class="mode-badge" id="demo-source"></span></header>
+      <div class="panel demo-stage"><div class="demo-copy"><span id="demo-index" class="muted"></span><h2 id="demo-title"></h2><p id="demo-text"></p></div><div id="demo-visual" class="demo-visual"></div><progress id="demo-progress" value="0" max="100" aria-label="Demo progress" data-t-label="demoProgress"></progress></div>
+      <div class="row demo-controls"><button id="demo-start" class="primary" data-t="startDemo">Start walkthrough</button><button id="demo-pause" class="ghost" data-t="pause" disabled>Pause</button><button id="demo-next" class="ghost" data-t="skip">Skip</button><button id="demo-stop" class="ghost" data-t="stopDemo">Stop</button><label><input type="checkbox" id="demo-loop"><span data-t="loop">Loop</span></label><button id="demo-open" class="ghost" data-t="openEvidence">Inspect recorded QNX data</button></div>
+    </section>
+  </main>
+  <footer>Created by Kato / 果糖 <span>QNX Global Hackathon 2026</span></footer>
+</body>
+</html>

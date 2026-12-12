@@ -1,0 +1,216 @@
+{
+  "driver": "Chrome keyboard, automatic completion at 36 seconds",
+  "live": {
+    "type": "gameDone",
+    "score1": 100,
+    "score2": 100,
+    "count": 2,
+    "events": [
+      {
+        "player": 1,
+        "timeUs": 3257100
+      },
+      {
+        "player": 2,
+        "timeUs": 6329100
+      }
+    ],
+    "rows": [
+      {
+        "type": "sample",
+        "index": 0,
+        "player": 1,
+        "inputUs": 3257100,
+        "releaseUs": 3250000,
+        "receivedUs": 3245916,
+        "wakeUs": 3252301,
+        "sendUs": 3252302,
+        "lowStartUs": 3252369,
+        "lowEndUs": 3252566,
+        "doneUs": 3252581,
+        "deadlineUs": 3260000,
+        "wakeDelayUs": 2301,
+        "workUs": 196,
+        "ipcUs": 278,
+        "jitterUs": 0,
+        "miss": 0,
+        "priority": 12,
+        "points": 100,
+        "score1": 100,
+        "score2": 0,
+        "reason": "pass",
+        "hostRttMs": 13.708900000026915
+      },
+      {
+        "type": "sample",
+        "index": 1,
+        "player": 2,
+        "inputUs": 6329100,
+        "releaseUs": 6300000,
+        "receivedUs": 6299368,
+        "wakeUs": 6301444,
+        "sendUs": 6301444,
+        "lowStartUs": 6301490,
+        "lowEndUs": 6301668,
+        "doneUs": 6301681,
+        "deadlineUs": 6310000,
+        "wakeDelayUs": 1444,
+        "workUs": 177,
+        "ipcUs": 236,
+        "jitterUs": 858,
+        "miss": 0,
+        "priority": 12,
+        "points": 100,
+        "score1": 100,
+        "score2": 100,
+        "reason": "pass",
+        "hostRttMs": 6.733600000035949
+      }
+    ]
+  },
+  "comparison": {
+    "settings": {
+      "periodUs": 10000,
+      "loadUs": 12000,
+      "high": 12,
+      "count": 24
+    },
+    "events": [
+      {
+        "player": 1,
+        "timeUs": 3257100
+      },
+      {
+        "player": 2,
+        "timeUs": 6329100
+      }
+    ],
+    "runs": {
+      "fixed": [
+        {
+          "type": "sample",
+          "index": 0,
+          "player": 1,
+          "inputUs": 3257100,
+          "releaseUs": 3257100,
+          "receivedUs": 3259441,
+          "wakeUs": 3259441,
+          "sendUs": 3259472,
+          "lowStartUs": 3271572,
+          "lowEndUs": 3271768,
+          "doneUs": 3271784,
+          "deadlineUs": 3267100,
+          "wakeDelayUs": 2341,
+          "workUs": 195,
+          "ipcUs": 12311,
+          "jitterUs": 0,
+          "miss": 1,
+          "priority": 10,
+          "points": 50,
+          "score1": 50,
+          "score2": 0,
+          "reason": "deadline",
+          "middleReadyUs": 3259442,
+          "middleStartUs": 3259521,
+          "middleEndUs": 3271530,
+          "mode": "fixed"
+        },
+        {
+          "type": "sample",
+          "index": 1,
+          "player": 2,
+          "inputUs": 6329100,
+          "releaseUs": 6329100,
+          "receivedUs": 6330386,
+          "wakeUs": 6330386,
+          "sendUs": 6330416,
+          "lowStartUs": 6342509,
+          "lowEndUs": 6342682,
+          "doneUs": 6342696,
+          "deadlineUs": 6339100,
+          "wakeDelayUs": 1286,
+          "workUs": 172,
+          "ipcUs": 12279,
+          "jitterUs": 1055,
+          "miss": 1,
+          "priority": 10,
+          "points": 50,
+          "score1": 50,
+          "score2": 50,
+          "reason": "deadline",
+          "middleReadyUs": 6330387,
+          "middleStartUs": 6330462,
+          "middleEndUs": 6342468,
+          "mode": "fixed"
+        }
+      ],
+      "inherit": [
+        {
+          "type": "sample",
+          "index": 0,
+          "player": 1,
+          "inputUs": 3257100,
+          "releaseUs": 3257100,
+          "receivedUs": 3258292,
+          "wakeUs": 3258292,
+          "sendUs": 3258330,
+          "lowStartUs": 3258401,
+          "lowEndUs": 3258589,
+          "doneUs": 3258602,
+          "deadlineUs": 3267100,
+          "wakeDelayUs": 1192,
+          "workUs": 188,
+          "ipcUs": 271,
+          "jitterUs": 0,
+          "miss": 0,
+          "priority": 12,
+          "points": 100,
+          "score1": 100,
+          "score2": 0,
+          "reason": "pass",
+          "middleReadyUs": 3258293,
+          "middleStartUs": 3258616,
+          "middleEndUs": 3270662,
+          "mode": "inherit"
+        },
+        {
+          "type": "sample",
+          "index": 1,
+          "player": 2,
+          "inputUs": 6329100,
+          "releaseUs": 6329100,
+          "receivedUs": 6331131,
+          "wakeUs": 6331131,
+          "sendUs": 6331163,
+          "lowStartUs": 6331217,
+          "lowEndUs": 6331367,
+          "doneUs": 6331380,
+          "deadlineUs": 6339100,
+          "wakeDelayUs": 2031,
+          "workUs": 150,
+          "ipcUs": 216,
+          "jitterUs": 838,
+          "miss": 0,
+          "priority": 12,
+          "points": 100,
+          "score1": 100,
+          "score2": 100,
+          "reason": "pass",
+          "middleReadyUs": 6331133,
+          "middleStartUs": 6331394,
+          "middleEndUs": 6343428,
+          "mode": "inherit"
+        }
+      ]
+    },
+    "guest": {
+      "type": "hello",
+      "system": "QNX",
+      "release": "8.0.0",
+      "version": "2026/10/30-09:10:05EDT",
+      "machine": "x86pc",
+      "compiler": "ntox86_64-gcc (QNX8.0.0-ra7e8d3cd2255b7b0fd7ed75b5fd7082edd813c9d-1008) 12.2.0",
+      "target": "gcc_ntox86_64"
+    }
+  }
+}

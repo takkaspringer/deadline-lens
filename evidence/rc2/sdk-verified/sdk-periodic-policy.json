@@ -1,0 +1,16 @@
+{
+  "schema": "deadline-lens/quality-policy/v1",
+  "minimumSamples": 100,
+  "rules": {
+    "workP99Us": {
+      "max": 10000,
+      "absoluteTolerance": 2000
+    },
+    "elapsedMaxUs": {
+      "max": 10000
+    },
+    "missRate": {
+      "max": 0
+    }
+  }
+}

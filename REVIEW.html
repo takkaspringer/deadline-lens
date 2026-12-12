@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Deadline Lens · Award Edition RC2</title><link rel="stylesheet" href="./styles.css"></head>
+<body><main>
+<header class="hero"><div><h1>Deadline Lens — Real-Time Sports Lab</h1><p>Award Edition · 0.3.0-rc.2 · Created by Kato / 果糖</p><p>Fast is not enough. Every deadline matters.</p></div></header>
+<section class="panel"><h2>Try the release / 試遊</h2><div class="actions">
+  <a class="outline" href="./index.html?view=demo">START JUDGE DEMO</a><a class="outline" href="./index.html">OPEN DEVELOPER LAB</a>
+  <a class="outline" href="./index.html?view=sdk">ANALYZE YOUR APP</a><a class="outline" href="./index.html?view=arena">PLAY SPORTS ARENA</a></div>
+  <ol>
+    <li>最初の5分。審査員デモを再生し、開発ラボで One-Click Diagnosis を実行します。期限超過を一件選び、Time MicroscopeとRecovery Labを開きます。</li>
+    <li>次の5分。「自分のQNXプログラムを分析」でセンサーまたはIPC比較を開きます。診断から同じ入力に移動し、日英レポートとCapsuleを確認します。</li>
+    <li>次の5分。A/Lまたは画面パッドでソロか2人リレーを試します。ライブ版では技術リザルトからレース入力を再計測できます。</li>
+    <li>最後の5分。動画の英日字幕、Codelab、応募文、提出チェックリストを確認します。公開ライセンスと提出操作は作者確認に含まれます。</li>
+  </ol>
+  <p>ライブ版は <a href="./SETUP.md">QNX起動手順</a>を参照してください。オフライン版は保存済みのQNX実測とブラウザ採点を表示します。</p>
+</section>
+<section class="panel"><h2>Live demonstration / 実演動画</h2><video controls preload="metadata" width="960" src="./submission/Deadline-Lens-RC2.mp4">
+  <track kind="subtitles" srclang="en" label="English" src="./submission/rc2-en.vtt" default><track kind="subtitles" srclang="ja" label="日本語" src="./submission/rc2-ja.vtt"></video>
+  <p><a href="./submission/Deadline-Lens-RC2.mp4">MP4</a> · <a href="./submission/rc2-en.srt">English SRT</a> · <a href="./submission/rc2-ja.srt">日本語 SRT</a></p>
+</section>
+<section class="panel"><h2>Evidence and handoff / 実測・提出資料</h2><ul>
+  <li><a href="./TEST_RESULTS.md">Test results and scope</a> · <a href="./evidence/recorded-qnx.json">QNX raw run</a> · <a href="./evidence/qnx-recovery.json">Recovery events</a></li>
+  <li><a href="./README.md">Build instructions</a> · <a href="./README_JA.md">起動手順</a> · <a href="./docs/live-api.md">Live API</a></li>
+  <li><a href="./docs/codelab-en.html">English Codelab</a> · <a href="./docs/codelab-ja.html">日本語Codelab</a> · <a href="./docs/instrumentation.md">SDK integration and QNX examples</a></li>
+  <li><a href="./evidence/sdk-sensor-pair.json">Sensor capture pair</a> · <a href="./evidence/sdk-ipc-pair.json">IPC capture pair</a> · <a href="./evidence/sdk-overhead-summary.json">SDK overhead</a></li>
+  <li><a href="./submission/DEVPOST_EN.md">Devpost draft</a> · <a href="./submission/DEVPOST_JA.md">日本語訳</a> · <a href="./docs/release-checklist.md">Submission checklist</a></li>
+  <li><a href="./docs/hardware-rc.md">M5StickC PLUS2 build and owner-only steps</a> · <a href="./assets/cover-rc2.png">Cover</a> · <a href="./captures/rc2-live-timeline.png">Live microscope screenshot</a></li>
+  <li><a href="./PROGRESS.md">Progress and package paths</a> · <a href="./CHANGELOG.md">RC1 to RC2 changes</a></li>
+</ul></section>
+</main></body></html>

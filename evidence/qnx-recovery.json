@@ -1,0 +1,36 @@
+{
+  "source": "recorded-qnx",
+  "clock": "guest-monotonic",
+  "startedAt": "2026-12-11T15:22:57.634Z",
+  "qnx": "8.0.0",
+  "emulator": "QEMU 10.2.0 TCG",
+  "events": [
+    {
+      "kind": "healthy-reply",
+      "atUs": 17025
+    },
+    {
+      "kind": "send-timeout",
+      "atUs": 119182
+    },
+    {
+      "kind": "child-exited",
+      "atUs": 135326
+    },
+    {
+      "kind": "replacement-ready",
+      "atUs": 148988
+    },
+    {
+      "kind": "reply-resumed",
+      "atUs": 149995
+    }
+  ],
+  "summary": {
+    "complete": true,
+    "last": "reply-resumed",
+    "observedHealthyToTimeoutUs": 102157,
+    "reconnectUs": 13662,
+    "recoveryUs": 30813
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "startedAt": "2026-12-11T16:38:12.837Z",
+  "finishedAt": "2026-12-11T16:38:24.482Z",
+  "emulator": "QEMU 10.2.0 TCG",
+  "vcpus": 1,
+  "ramMiB": 256,
+  "target": "x86pc",
+  "serialLineEndings": "Files retain each guest JSON line with a terminating LF.",
+  "captured": [
+    "sensor-idle-a",
+    "sensor-load-b",
+    "sensor-load-a",
+    "sensor-idle-b",
+    "ipc-fixed",
+    "ipc-inherit",
+    "overhead-off-a-stats",
+    "overhead-on-b-stats",
+    "overhead-on-b",
+    "overhead-on-a-stats",
+    "overhead-on-a",
+    "overhead-off-b-stats",
+    "cpp-overflow"
+  ]
+}

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 760" role="img" aria-labelledby="title">
+  <title id="title">Deadline Lens night stadium and running lanes</title>
+  <defs>
+    <linearGradient id="sky" x1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#061123"/><stop offset=".58" stop-color="#0e2544"/><stop offset="1" stop-color="#10294b"/>
+    </linearGradient>
+    <radialGradient id="haze" cx=".72" cy=".48" r=".48">
+      <stop stop-color="#42b9d5" stop-opacity=".42"/><stop offset="1" stop-color="#16234e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="turf" x1="0" y1="1" x2="1" y2="0" gradientUnits="objectBoundingBox">
+      <stop stop-color="#091427"/><stop offset=".55" stop-color="#123461"/><stop offset="1" stop-color="#244279"/>
+    </linearGradient>
+    <linearGradient id="lane" x1="0" y1="1" x2="1" y2="0" gradientUnits="objectBoundingBox">
+      <stop stop-color="#125074" stop-opacity=".08"/><stop offset=".55" stop-color="#47e3ec"/><stop offset="1" stop-color="#b9f5fb" stop-opacity=".25"/>
+    </linearGradient>
+    <linearGradient id="amber" x1="0" y1="1" x2="1" y2="0" gradientUnits="objectBoundingBox">
+      <stop stop-color="#ea9a52" stop-opacity=".08"/><stop offset=".6" stop-color="#ffb075"/><stop offset="1" stop-color="#f9d8a5" stop-opacity=".25"/>
+    </linearGradient>
+    <pattern id="seats" width="15" height="9" patternUnits="userSpaceOnUse">
+      <path d="M1 3h5m4 4h3" stroke="#6b9fd1" stroke-opacity=".34" stroke-width="1.4"/>
+    </pattern>
+    <filter id="glow" x="-.1" y="-.1" width="1.2" height="1.2"><feGaussianBlur stdDeviation="5"/></filter>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1440v760H0z"/>
+  <path fill="url(#haze)" d="M0 0h1440v760H0z"/>
+  <path fill="#0a1732" d="M0 316 114 277 244 256 391 291 492 277 557 305 674 286 789 304 884 268 1042 257 1105 277 1192 244 1440 204V488H0z"/>
+  <path fill="#112748" d="M0 359Q355 270 701 352q429 92 739-69v215H0z"/>
+  <path fill="url(#seats)" d="M0 366Q348 292 703 367q394 87 737-68v82Q1083 491 701 422 351 350 0 429z"/>
+  <path d="M0 356Q345 281 702 355q398 89 738-66M0 427Q344 348 700 422q407 91 740-59" fill="none" stroke="#64a9d1" stroke-opacity=".37" stroke-width="2"/>
+  <path d="M0 447Q280 379 554 410q412 61 886-16V760H0z" fill="#0b1c30"/>
+  <path d="M0 760Q280 489 772 472q418-17 668-61v65q-385 67-539 284z" fill="url(#turf)"/>
+  <path d="M0 739Q300 491 782 473q393-16 658-62M102 760q284-256 689-277 379-21 649-66M265 760q210-246 567-268 340-19 608-67M453 760q169-238 424-257 317-22 563-69M631 760q126-203 321-242 244-46 488-73M789 760q44-139 202-217 134-70 449-89M900 760q100-182 308-250l232-46" stroke="#a5c7ec" stroke-opacity=".38" stroke-width="2" fill="none"/>
+  <path d="M104 760q283-256 687-277 379-21 649-66M453 760q169-238 424-257 317-22 563-69M789 760q44-139 202-217 134-70 449-89" stroke="url(#lane)" stroke-width="12" fill="none" filter="url(#glow)"/>
+  <path d="M104 760q283-256 687-277 379-21 649-66M453 760q169-238 424-257 317-22 563-69" stroke="url(#lane)" stroke-width="3.5" fill="none"/>
+  <path d="M789 760q44-139 202-217 134-70 449-89" fill="none" stroke="url(#amber)" stroke-width="4"/>
+  <g fill="none" stroke="#6591b6" opacity=".47"><path d="M687 332V172l-23-8m473 181V144l-28-8m213 186V100l-32-7M658 167h48m397-28h64m116-43h74"/><path d="M665 169l-11 13h54l-3-13m407-29-8 14h63l-3-14m125-43-9 16h80l-3-16"/></g>
+  <g fill="#c5f6ff"><path d="M1105 144h58v4h-58zm177-43h74v5h-74zM658 173h47v3h-47z"/></g>
+  <path d="M1050 384h123l19-66h-125z" fill="#0a1b35" stroke="#46789b" stroke-width="2"/>
+  <path d="M1070 329h111m-120 44h109" fill="none" stroke="#48d1df" stroke-opacity=".6" stroke-width="2"/>
+  <path d="M1078 346l11-5 9 12 10-15 8 13h46" fill="none" stroke="#62e6ea" stroke-width="2"/>
+  <g fill="#73c9df" opacity=".65"><circle cx="548" cy="390" r="2"/><circle cx="591" cy="397" r="2"/><circle cx="645" cy="405" r="2"/><circle cx="704" cy="414" r="2"/><circle cx="788" cy="425" r="2"/><circle cx="857" cy="428" r="2"/><circle cx="942" cy="428" r="2"/><circle cx="1021" cy="424" r="2"/><circle cx="1251" cy="396" r="2"/><circle cx="1329" cy="382" r="2"/></g>
+</svg>

@@ -1,0 +1,119 @@
+{
+  "environment": {
+    "startedAt": "2026-12-11T16:38:12.837Z",
+    "finishedAt": "2026-12-11T16:38:24.482Z",
+    "emulator": "QEMU 10.2.0 TCG",
+    "vcpus": 1,
+    "ramMiB": 256,
+    "target": "x86pc",
+    "serialLineEndings": "Files retain each guest JSON line with a terminating LF.",
+    "captured": [
+      "sensor-idle-a",
+      "sensor-load-b",
+      "sensor-load-a",
+      "sensor-idle-b",
+      "ipc-fixed",
+      "ipc-inherit",
+      "overhead-off-a-stats",
+      "overhead-on-b-stats",
+      "overhead-on-b",
+      "overhead-on-a-stats",
+      "overhead-on-a",
+      "overhead-off-b-stats",
+      "cpp-overflow"
+    ]
+  },
+  "order": [
+    "off",
+    "on",
+    "on",
+    "off"
+  ],
+  "overhead": [
+    {
+      "schema": "deadline-lens/sdk-overhead/v1",
+      "id": "overhead-off-a",
+      "recording": false,
+      "deadlineNs": 100000,
+      "events": 0,
+      "dropped": 0,
+      "bufferBytes": 0,
+      "allocatedBytes": 24576,
+      "unit": "ns",
+      "statisticsNs": {
+        "n": 512,
+        "mean": 7849.32421875,
+        "p50": 7367,
+        "p95": 8542,
+        "p99": 9524,
+        "max": 90846
+      },
+      "misses": 0,
+      "exportedBytes": 0
+    },
+    {
+      "schema": "deadline-lens/sdk-overhead/v1",
+      "id": "overhead-on-b",
+      "recording": true,
+      "deadlineNs": 100000,
+      "events": 1024,
+      "dropped": 0,
+      "bufferBytes": 24576,
+      "allocatedBytes": 24576,
+      "unit": "ns",
+      "statisticsNs": {
+        "n": 512,
+        "mean": 8319.845703125,
+        "p50": 7811,
+        "p95": 8609,
+        "p99": 11597,
+        "max": 56111
+      },
+      "misses": 0,
+      "exportedBytes": 25726
+    },
+    {
+      "schema": "deadline-lens/sdk-overhead/v1",
+      "id": "overhead-on-a",
+      "recording": true,
+      "deadlineNs": 100000,
+      "events": 1024,
+      "dropped": 0,
+      "bufferBytes": 24576,
+      "allocatedBytes": 24576,
+      "unit": "ns",
+      "statisticsNs": {
+        "n": 512,
+        "mean": 9509.8515625,
+        "p50": 9290,
+        "p95": 9680,
+        "p99": 13018,
+        "max": 54267
+      },
+      "misses": 0,
+      "exportedBytes": 25737
+    },
+    {
+      "schema": "deadline-lens/sdk-overhead/v1",
+      "id": "overhead-off-b",
+      "recording": false,
+      "deadlineNs": 100000,
+      "events": 0,
+      "dropped": 0,
+      "bufferBytes": 0,
+      "allocatedBytes": 24576,
+      "unit": "ns",
+      "statisticsNs": {
+        "n": 512,
+        "mean": 7909.048828125,
+        "p50": 7548,
+        "p95": 8028,
+        "p99": 9152,
+        "max": 56104
+      },
+      "misses": 0,
+      "exportedBytes": 0
+    }
+  ],
+  "scope": "Two in-memory markers per filter step. Export excluded from measured interval. Nearest-rank; QEMU observation."
+}

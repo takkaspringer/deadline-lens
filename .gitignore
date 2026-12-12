@@ -1,0 +1,15 @@
+.local-build/
+public-demo/
+restore-*/
+*.zip
+tools/qnx*/
+*.bin
+*.elf
+*.qcow2
+*.img
+.pio/
+.env
+native/logs/
+native/vm/*
+!native/vm/*.build
+

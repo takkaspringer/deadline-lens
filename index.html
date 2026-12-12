@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1420">
+<title>Deadline Lens — Real-Time Sports Lab | Award Edition RC2</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./src/app.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <a class="brand" href="#main" aria-label="Deadline Lens home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>DEADLINE<span class="brand-light"> LENS</span></a>
+  <nav aria-label="Workspace"><button type="button" id="labTab" aria-pressed="true" data-t="lab">Developer Lab</button><button type="button" id="sdkTab" aria-pressed="false" data-t="analyzeApp">Analyze Your App</button><button type="button" id="twinTab" aria-pressed="false" data-t="twins">Learning Center</button><button type="button" id="exhibitTab" aria-pressed="false" data-t="exhibit">Exhibit</button><button type="button" id="demoTab" aria-pressed="false" data-t="demo">Judge demo</button></nav>
+  <button id="language" class="outline" type="button" aria-label="日本語 / English">日本語</button>
+</header>
+<main id="main">
+  <header class="hero">
+    <div><div class="status"><span id="source" class="tag">SIMULATION · EDUCATIONAL MODEL</span><span id="qnxDevice" class="device">QNX disconnected</span></div>
+    <h1 data-t="headline">Fast is not enough. Every deadline matters.</h1>
+    <p data-t="lead">Reproduce timing failures on QNX, inspect the cause, and catch regressions before release.</p></div>
+    <a class="quick outline" href="./REVIEW.html" data-t="review">Submission review ↗</a>
+  </header>
+  <div class="entry-points" aria-label="Start">
+    <button id="startJudge" type="button" class="primary" data-t="startJudge">Start Judge Demo</button>
+    <button id="presentation" type="button" class="outline" aria-pressed="false" data-t="presentation">Presentation mode</button>
+  </div>
+  <div class="workflows">
+    <section><button id="openLab" type="button" class="outline" data-t="openLab">Open Developer Lab</button><p data-t="labCard">Reproduce a miss on QNX and compare a fix.</p></section>
+    <section><button id="openSdk" type="button" class="outline" data-t="analyzeApp">Analyze Your App</button><p data-t="sdkCard">Instrument your own C or C++ program, then inspect a capture.</p></section>
+    <section><button id="playArena" type="button" class="outline" data-t="playArena">Play Sports Arena</button><p data-t="arenaCard">Play a relay and compare how QNX handles the same inputs.</p></section>
+    <section><button id="openLearning" type="button" class="outline" data-t="twins">Learning Center</button><p data-t="learningCard">Follow the Codelab or explore a robot and conveyor example.</p></section>
+  </div>
+  <div id="sdkView" hidden>
+    <section class="panel" aria-labelledby="sdkHeading">
+      <h2 id="sdkHeading" data-t="analyzeApp">Analyze Your App</h2>
+      <p data-t="sdkIntro">Start with a recorded QNX application, or load your own capture. Imported data keeps its declared clock and source.</p>
+      <div class="actions"><button id="sdkSensor" type="button" data-t="sensorPair">Compare sensor captures</button><button id="sdkIpc" type="button" class="outline" data-t="ipcPair">Compare IPC service captures</button>
+      <button id="sdkImport" type="button" class="outline" data-t="importSdk">Import 1 or 2 SDK JSON files</button></div>
+      <input id="sdkInput" type="file" accept=".json,application/json" multiple hidden><p id="sdkStatus" role="status"></p>
+    </section>
+    <section class="panel"><h2 data-t="instrumentSteps">Instrument a program</h2>
+      <ol><li data-t="stepSdk">Add deadline_lens.h and deadline_lens.c to your QNX build.</li><li data-t="stepEvents">Allocate a fixed buffer. Record releases and deadlines, then start, finish and IPC events.</li>
+      <li data-t="stepExport">Run on QNX 8.0, stop recording and export JSON.</li><li data-t="stepAnalysis">Import the capture, inspect late inputs and save a comparable baseline.</li></ol>
+      <pre class="sdk-code"><code id="sdkCode">dl_event events[1024];
+dl_session trace;
+if (dl_init(&amp;trace, events, 1024)) return 1;
+/* For each input, record schedule and application events. */
+dl_begin(&amp;trace, input_id, release_ns, deadline_ns);
+dl_mark(&amp;trace, input_id, DL_START, 0);
+/* Run the application work. */
+dl_mark(&amp;trace, input_id, DL_FINISH, 0);
+/* After the loop, close and export with your metadata. */</code></pre>
+      <div class="actions"><button type="button" class="outline" id="sdkCopy" data-t="copySnippet">Copy instrumentation snippet</button><a href="./docs/instrumentation.md" data-t="sdkGuide">API and build guide</a><a href="./sdk/examples/periodic_sensor.c" data-t="sdkSample">Verified sensor source</a></div><p id="copyStatus" role="status"></p>
+    </section>
+  </div>
+  <div id="labView">
+    <div class="detail-selector"><button type="button" id="detailToggle" class="outline" aria-pressed="true"></button></div>
+    <section class="panel guided" aria-labelledby="guidedTitle">
+      <div class="section-top"><div><h2 id="guidedTitle">One-Click Diagnosis</h2><p data-t="guideIntro">Run the selected workload twice and follow one late input through the system.</p></div>
+      <button type="button" class="outline" id="guidedRun" data-t="guidedRun">Diagnose a simulated scenario</button></div>
+      <fieldset id="nativeControls" hidden>
+        <legend data-t="nativeControls">QNX experiment</legend>
+        <label><span data-t="preset">Scenario</span> <select id="nativeScenario"><option value="12000" data-t="nativeLoad">Priority inversion · 12 ms CPU load</option><option value="0" data-t="nativeIdle">No-load control</option></select></label>
+        <label><span data-t="count">Samples per arm</span> <select id="nativeCount"><option>24</option><option selected>120</option><option>240</option></select></label>
+        <div class="actions spaced"><button type="button" id="nativeRun" class="primary" data-t="nativeRun">Diagnose on live QNX</button>
+        <button type="button" id="nativeCancel" class="outline" data-t="nativeCancel" disabled>Cancel QNX experiment</button>
+        <button type="button" id="nativeReconnect" class="outline" data-t="nativeReconnect">Reconnect QNX</button></div>
+        <p id="nativeStatus" role="status"></p>
+      </fieldset>
+      <button type="button" id="recordedRun" class="outline spaced" data-t="recordedRun" hidden>Open recorded QNX comparison</button>
+      <div id="guidedSummary" aria-live="polite" hidden>
+        <div id="guidedResults" class="guided-results"></div>
+        <div class="actions"><button type="button" class="outline" id="guidedTrace" data-t="guidedTrace">Inspect matching input</button>
+        <button type="button" class="outline" id="guidedDoctor" data-t="guidedDoctor">View diagnosis</button>
+        <button type="button" class="outline" id="guidedReport" data-t="report">Print report</button>
+        <button type="button" class="outline" id="guidedSave" data-t="guidedSave">Save inherited baseline</button>
+        <button type="button" class="outline" id="guidedDownload" data-t="guidedDownload">Download baseline JSON</button>
+        <button type="button" class="outline" id="guidedGate" data-t="checkBudget">Check performance gate</button></div>
+        <p id="guidedStatus" role="status"></p>
+      </div>
+    </section>
+    <section class="panel capsule-panel" aria-labelledby="capsuleTitle">
+      <div class="section-top"><div><h2 id="capsuleTitle">Experiment Capsule</h2>
+        <p data-t="capsuleIntro">Share the raw data and reproduce an analysis with SHA-256 verification.</p></div>
+        <div class="actions"><button id="capsuleSave" class="outline" type="button" data-t="capsuleSave">Save Capsule</button>
+        <button id="capsuleLoad" class="outline" type="button" data-t="capsuleLoad">Verify and open</button></div></div>
+      <p id="capsuleStatus" role="status"></p>
+    </section>
+    <section class="panel" id="recoveryPanel" aria-labelledby="recoveryTitle">
+      <div class="section-top"><div><h2 id="recoveryTitle">Recovery Lab</h2><p data-t="recoveryIntro">Time out a dedicated QNX child server, restart it and measure the first reply after recovery.</p></div>
+      <div class="actions"><button type="button" id="nativeRecovery" data-t="nativeRecovery" hidden>Run QNX recovery</button>
+      <button type="button" class="outline" id="recordedRecovery" data-t="recordedRecovery">Open recovery recording</button></div></div>
+      <div id="recoveryResult" role="status"></div>
+    </section>
+    <form id="config" class="panel control">
+      <div class="section-top">
+        <div><h2 data-t="labTitle">Fault Injection Lab · Simulation</h2><p id="presetGoal"></p></div>
+        <div class="actions"><button type="button" class="outline" id="import" data-t="import">Import JSON</button><input id="inputFile" type="file" accept=".json,application/json" hidden><button class="primary" type="submit" data-t="run">Run A/B</button></div>
+      </div>
+      <div class="fields">
+        <label><span data-t="preset">Scenario</span><select id="preset"></select></label>
+        <label><span data-t="period">Period (ms)</span><input name="periodUs" type="number" step=".001" required></label>
+        <label><span data-t="deadline">Deadline (ms)</span><input name="deadlineUs" type="number" step=".001" required></label>
+        <label><span data-t="load">CPU load (ms)</span><input name="loadUs" type="number" step=".001" required></label>
+        <label><span data-t="count">Samples</span><input name="count" type="number" required></label>
+        <label><span data-t="policy">Scheduler</span><select name="policy"><option>FIFO</option><option>RR</option></select></label>
+      </div>
+      <details><summary data-t="advanced">Advanced experiment settings</summary><div class="fields extra">
+        <label><span data-t="service">Service work (ms)</span><input name="serviceUs" type="number" step=".001" required></label>
+        <label><span data-t="cadence">Load every N inputs</span><input name="loadEvery" type="number" required></label>
+        <label><span data-t="timeout">Timeout (ms)</span><input name="timeoutUs" type="number" step=".001" required></label>
+        <label><span data-t="input">Arrival pattern</span><select name="input"><option value="regular" data-t="regular">Regular</option><option value="bursty" data-t="bursty">Bursty</option></select></label>
+        <label><span data-t="seed">Random seed</span><input name="seed" type="number" required></label>
+        <label><span data-t="quantum">RR quantum (ms)</span><input name="quantumUs" type="number" step=".001" required></label>
+        <label><span data-t="fault">Fault</span><select name="fault"><option value="none" data-t="none">None</option><option value="delay" data-t="delay">Delay</option><option value="disconnect" data-t="drop">Drop input</option><option value="duplicate" data-t="duplicate">Duplicate</option><option value="reorder" data-t="reorder">Reorder</option><option value="long-work" data-t="long">Long work</option><option value="spike" data-t="spike">CPU spike</option></select></label>
+        <label><span data-t="faultEvery">Fault every N inputs</span><input name="faultEvery" type="number" required></label>
+        <label><span data-t="faultSize">Fault duration (ms)</span><input name="delayUs" type="number" step=".001" required></label>
+        <label><span data-t="highPriority">Client priority</span><input name="priorityHigh" type="number" required></label>
+        <label><span data-t="midPriority">Load priority</span><input name="priorityMid" type="number" required></label>
+        <label><span data-t="lowPriority">Server priority</span><input name="priorityLow" type="number" required></label>
+      </div></details>
+    </form>
+    <p id="error" role="alert" hidden></p>
+    <section class="results" aria-labelledby="compareTitle">
+      <div class="section-top"><div><h2 id="compareTitle" data-t="compare">A/B comparison</h2><p id="experiment"></p></div><div class="actions"><button type="button" class="outline" id="presetIdle" data-t="idleControl">Run idle control</button><button type="button" class="outline" id="report" data-t="report">Print report</button></div></div>
+      <div id="cases" class="cases"></div>
+    </section>
+    <section class="panel microscope" id="microscope" aria-labelledby="microscopeTitle">
+      <div class="section-top"><div><h2 id="microscopeTitle" data-t="microscope">Time Microscope</h2><p data-t="traceExplain">A shared scale relative to each selected release. Dashed spans show waiting or blocking.</p></div><output id="sampleNumber"></output></div>
+      <div class="timeline-tools">
+        <button id="prev" class="outline" type="button" data-t="previous">Back</button><button id="play" class="outline" type="button" data-t="slow">Slow play</button><button id="next" class="outline" type="button" data-t="next">Next</button>
+        <label class="scrub"><span class="sr" data-t="sample">Sample</span><input id="sample" type="range" min="0" max="23" value="0"></label>
+        <button id="firstMiss" class="outline" type="button" data-t="firstMiss">First miss</button><button id="maxDelay" class="outline" type="button" data-t="maxDelay">Max delay</button>
+        <label><span data-t="zoom">Zoom</span><select id="zoom"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+        <label><span data-t="unit">Unit</span><select id="unit"><option value="ms">ms</option><option value="us">µs</option><option value="s">s</option></select></label>
+      </div>
+      <div class="triage"><label for="triageSelector" data-t="triageTitle">Find an important input</label>
+        <select id="triageSelector"></select><button type="button" id="triageGo" class="outline" data-t="triageGo">Inspect input</button>
+        <p id="triageStatus" role="status"></p></div>
+      <div id="traces" class="cases"></div><p id="eventDetail" aria-live="polite"></p>
+    </section>
+    <section class="panel detailed-only" id="heatmapPanel" aria-labelledby="heatmapTitle">
+      <div class="section-top"><div><h2 id="heatmapTitle">Deadline Heatmap</h2>
+      <p id="heatmapIntro" data-t="heatmapIntro">SIMULATION · 24 inputs per arm, 20 ms period. A is fixed priority and B uses inheritance.</p></div>
+      <div class="actions"><button type="button" class="outline" id="heatmapRun" data-t="heatmapRun">Run 16 model cells</button>
+      <button type="button" class="outline" id="nativeHeatmap" data-t="nativeHeatmap" hidden>Measure 6 QNX cells</button>
+      <button type="button" class="outline" id="recordedHeatmap" data-t="recordedHeatmap">Open 6 recorded QNX cells</button></div></div>
+      <label for="heatmapMetric" data-t="heatmapMetric">Metric per cell</label>
+      <select id="heatmapMetric"><option value="miss" data-t="heatmapMiss">Deadline miss rate</option>
+        <option value="ipc" data-t="heatmapIPC">IPC p95</option><option value="wake" data-t="heatmapWake">Wake p95</option>
+        <option value="max" data-t="heatmapMax">Max elapsed</option></select>
+      <div class="heatmap-scroll" tabindex="0"><table id="heatmapGrid"></table></div><p id="heatmapStatus" role="status"></p>
+    </section>
+    <section id="doctorPanel" class="panel doctor" aria-labelledby="doctorTitle">
+      <div class="section-top"><div><h2 id="doctorTitle">Deadline Doctor</h2><p data-t="rules">Rule-based suggestions from the supplied observations.</p></div></div>
+      <div id="findings"></div>
+      <details class="history-note"><summary data-t="historyTitle">QNX 8.0 cases from the prior r2 report</summary>
+        <p data-t="historyLoad">At 12 ms load with a 10 ms deadline, three 24-sample trials went from 24/24 to 0/24 misses. The idle control had 0/24 in both arms.</p>
+        <p data-t="historyRelay">In a separate two-input relay replay, IPC p99 fell from 12.422 ms to 0.260 ms and both modes still missed both deadlines. Inspect wake latency before attributing the remaining misses.</p>
+        <p data-t="historyCaveat">Prior report only. Original r2 logs were inaccessible in this session. These QEMU observations do not establish physical-target performance.</p></details>
+    </section>
+    <section class="panel" aria-labelledby="regTitle">
+      <div class="section-top"><div><h2 id="regTitle" data-t="regression">Regression &amp; export</h2><p data-t="regAbout">A baseline comparison preserves the source, inheritance setting, workload and clock domain.</p></div>
+      <div class="actions"><button id="json" class="outline" type="button">JSON ↓</button><button id="csv" class="outline" type="button">CSV ↓</button></div></div>
+      <div class="fields">
+        <label><span data-t="ipcCap">IPC p99 cap (ms)</span><input id="ipcCap" type="number" step=".001" min="0" value="2"></label>
+        <label><span data-t="wakeCap">Wake p99 cap (ms)</span><input id="wakeCap" type="number" step=".001" min="0" value="1"></label>
+        <label><span data-t="maxCap">Max elapsed cap (ms)</span><input id="maxCap" type="number" step=".001" min="0" value="10"></label>
+        <label><span data-t="missCap">Miss-rate cap (%)</span><input id="missCap" type="number" min="0" max="100" step=".1" value="0"></label>
+        <label><span data-t="candidate">Candidate</span><select id="candidate"><option value="a">A</option><option value="b" selected>B</option></select></label>
+      </div>
+      <div class="actions spaced"><button type="button" id="exportPolicy" class="outline" data-t="exportPolicy">Export quality policy</button><button type="button" id="baseline" class="outline" data-t="saveBase">Save baseline</button><button type="button" id="check" class="outline" data-t="checkBudget">Check budgets &amp; compare</button></div>
+      <div id="budget" aria-live="polite"></div>
+    </section>
+  </div>
+  <div id="twinView" hidden></div>
+  <div id="exhibitView" hidden></div>
+  <div id="demoView" hidden></div>
+  <noscript>This workbench requires JavaScript.</noscript>
+  <!-- QNX_RECORDINGS -->
+</main>
+<div id="stickySource" aria-hidden="true" class="sticky-source"></div>
+  <footer><span>Created by Kato / 果糖</span><span>0.3.0-rc.2 · <a href="./docs/codelab-en.html">English Codelab</a> · <a href="./docs/codelab-ja.html" hreflang="ja">日本語Codelab</a></span></footer>
+</body>
+</html>
+

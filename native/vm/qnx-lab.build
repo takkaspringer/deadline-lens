@@ -1,0 +1,32 @@
+[virtual=x86_64,multiboot] boot = {
+    startup-x86 -D 8250
+    PATH=/proc/boot LD_LIBRARY_PATH=/proc/boot procnto-smp-instr
+}
+
+[+script] lab-start = {
+    SYSNAME=nto
+    devc-ser8250 -E -F -b115200 3f8,4 &
+    reopen /dev/ser1 10.0
+    hello
+    rt_probe rr-idle
+    rt_probe rr-load
+    rt_probe fifo-load
+    rt_probe rr-switch
+    ipc_probe inherit
+    ipc_probe fixed
+    serial_probe
+    display_msg QNX_LAB_COMPLETE
+}
+
+/usr/lib/ldqnx-64.so.2=ldqnx-64.so.2
+libc.so
+libgcc_s.so.1
+libm.so
+libsecpol.so.1
+libtracelog.so.1
+libz.so
+devc-ser8250
+[perms=0755] hello=./hello
+[perms=0755] serial_probe=./serial_probe
+[perms=0755] rt_probe=./rt_probe
+[perms=0755] ipc_probe=./ipc_probe

@@ -1,0 +1,27 @@
+# Opt-in example. Review the workflow before installing it under .github/workflows/.
+name: Deadline Lens saved-data quality gate
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  saved-data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify all synthetic gate examples
+        run: node ci/verify-examples.mjs --out-dir gate-results/examples
+      - name: Apply the gate to an approved saved candidate
+        run: |
+          node tools/cli.mjs gate ci/fixtures/baseline.json ci/fixtures/pass.json --policy ci/policy.json --format json --out gate-results/current.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: deadline-lens-saved-data-results
+          path: gate-results/
+

@@ -1,0 +1,286 @@
+{
+  "guest": {
+    "type": "hello",
+    "system": "QNX",
+    "release": "8.0.0",
+    "version": "2026/10/30-09:10:05EDT",
+    "machine": "x86pc",
+    "clockCyclesAdvancing": true,
+    "instrumentedKernel": true,
+    "traceVersion": 800,
+    "compiler": "ntox86_64-gcc (QNX8.0.0-ra7e8d3cd2255b7b0fd7ed75b5fd7082edd813c9d-1008) 12.2.0",
+    "target": "gcc_ntox86_64"
+  },
+  "results": [
+    {
+      "trace": {
+        "source": "recorded-qnx",
+        "clock": "guest-monotonic",
+        "startedAt": "2026-12-11T16:51:23.432Z",
+        "qnx": "8.0.0",
+        "emulator": "QEMU 10.2.0 TCG",
+        "events": [
+          {
+            "kind": "healthy-reply",
+            "atUs": 8684
+          },
+          {
+            "kind": "stall-entered",
+            "atUs": 10106
+          },
+          {
+            "kind": "send-timeout",
+            "atUs": 112271
+          },
+          {
+            "kind": "fault-detected",
+            "atUs": 113567
+          },
+          {
+            "kind": "child-exited",
+            "atUs": 133061
+          },
+          {
+            "kind": "replacement-forked",
+            "atUs": 138057
+          },
+          {
+            "kind": "replacement-ready",
+            "atUs": 140290
+          },
+          {
+            "kind": "reply-resumed",
+            "atUs": 142899
+          }
+        ],
+        "summary": {
+          "complete": true,
+          "last": "reply-resumed",
+          "stallToTimeoutUs": 102165,
+          "timeoutToDetectionUs": 1296,
+          "observedHealthyToTimeoutUs": 103587,
+          "reconnectUs": 2233,
+          "recoveryUs": 30628
+        }
+      }
+    },
+    {
+      "trace": {
+        "source": "recorded-qnx",
+        "clock": "guest-monotonic",
+        "startedAt": "2026-12-11T16:51:23.620Z",
+        "qnx": "8.0.0",
+        "emulator": "QEMU 10.2.0 TCG",
+        "events": [
+          {
+            "kind": "healthy-reply",
+            "atUs": 14652
+          },
+          {
+            "kind": "stall-entered",
+            "atUs": 15737
+          },
+          {
+            "kind": "send-timeout",
+            "atUs": 116488
+          },
+          {
+            "kind": "fault-detected",
+            "atUs": 117504
+          },
+          {
+            "kind": "child-exited",
+            "atUs": 129782
+          },
+          {
+            "kind": "replacement-forked",
+            "atUs": 132349
+          },
+          {
+            "kind": "replacement-ready",
+            "atUs": 133431
+          },
+          {
+            "kind": "reply-resumed",
+            "atUs": 134354
+          }
+        ],
+        "summary": {
+          "complete": true,
+          "last": "reply-resumed",
+          "stallToTimeoutUs": 100751,
+          "timeoutToDetectionUs": 1016,
+          "observedHealthyToTimeoutUs": 101836,
+          "reconnectUs": 1082,
+          "recoveryUs": 17866
+        }
+      }
+    },
+    {
+      "trace": {
+        "source": "recorded-qnx",
+        "clock": "guest-monotonic",
+        "startedAt": "2026-12-11T16:51:23.784Z",
+        "qnx": "8.0.0",
+        "emulator": "QEMU 10.2.0 TCG",
+        "events": [
+          {
+            "kind": "healthy-reply",
+            "atUs": 13864
+          },
+          {
+            "kind": "stall-entered",
+            "atUs": 15031
+          },
+          {
+            "kind": "send-timeout",
+            "atUs": 116923
+          },
+          {
+            "kind": "fault-detected",
+            "atUs": 118121
+          },
+          {
+            "kind": "child-exited",
+            "atUs": 131149
+          },
+          {
+            "kind": "replacement-forked",
+            "atUs": 133876
+          },
+          {
+            "kind": "replacement-ready",
+            "atUs": 135125
+          },
+          {
+            "kind": "reply-resumed",
+            "atUs": 136162
+          }
+        ],
+        "summary": {
+          "complete": true,
+          "last": "reply-resumed",
+          "stallToTimeoutUs": 101892,
+          "timeoutToDetectionUs": 1198,
+          "observedHealthyToTimeoutUs": 103059,
+          "reconnectUs": 1249,
+          "recoveryUs": 19239
+        }
+      }
+    },
+    {
+      "trace": {
+        "source": "recorded-qnx",
+        "clock": "guest-monotonic",
+        "startedAt": "2026-12-11T16:51:23.951Z",
+        "qnx": "8.0.0",
+        "emulator": "QEMU 10.2.0 TCG",
+        "events": [
+          {
+            "kind": "healthy-reply",
+            "atUs": 12672
+          },
+          {
+            "kind": "stall-entered",
+            "atUs": 13790
+          },
+          {
+            "kind": "send-timeout",
+            "atUs": 115752
+          },
+          {
+            "kind": "fault-detected",
+            "atUs": 116777
+          },
+          {
+            "kind": "child-exited",
+            "atUs": 129985
+          },
+          {
+            "kind": "replacement-forked",
+            "atUs": 132733
+          },
+          {
+            "kind": "replacement-ready",
+            "atUs": 133843
+          },
+          {
+            "kind": "reply-resumed",
+            "atUs": 134879
+          }
+        ],
+        "summary": {
+          "complete": true,
+          "last": "reply-resumed",
+          "stallToTimeoutUs": 101962,
+          "timeoutToDetectionUs": 1025,
+          "observedHealthyToTimeoutUs": 103080,
+          "reconnectUs": 1110,
+          "recoveryUs": 19127
+        }
+      }
+    },
+    {
+      "trace": {
+        "source": "recorded-qnx",
+        "clock": "guest-monotonic",
+        "startedAt": "2026-12-11T16:51:24.116Z",
+        "qnx": "8.0.0",
+        "emulator": "QEMU 10.2.0 TCG",
+        "events": [
+          {
+            "kind": "healthy-reply",
+            "atUs": 14299
+          },
+          {
+            "kind": "stall-entered",
+            "atUs": 15418
+          },
+          {
+            "kind": "send-timeout",
+            "atUs": 116337
+          },
+          {
+            "kind": "fault-detected",
+            "atUs": 117755
+          },
+          {
+            "kind": "child-exited",
+            "atUs": 132017
+          },
+          {
+            "kind": "replacement-forked",
+            "atUs": 134965
+          },
+          {
+            "kind": "replacement-ready",
+            "atUs": 136168
+          },
+          {
+            "kind": "reply-resumed",
+            "atUs": 137364
+          }
+        ],
+        "summary": {
+          "complete": true,
+          "last": "reply-resumed",
+          "stallToTimeoutUs": 100919,
+          "timeoutToDetectionUs": 1418,
+          "observedHealthyToTimeoutUs": 102038,
+          "reconnectUs": 1203,
+          "recoveryUs": 21027
+        }
+      }
+    }
+  ],
+  "failures": 0,
+  "smallestUs": 17866,
+  "statisticsUs": {
+    "n": 5,
+    "mean": 21577.4,
+    "p50": 19239,
+    "p95": 30628,
+    "p99": 30628,
+    "max": 30628
+  }
+}

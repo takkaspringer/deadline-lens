@@ -1,0 +1,68 @@
+{
+  "schema": "deadline-lens/quality-result/v1",
+  "decision": "fail",
+  "exitCode": 2,
+  "conditions": {
+    "comparable": true,
+    "reasons": []
+  },
+  "source": "imported-qnx",
+  "baselineId": "sensor-idle-a",
+  "candidateId": "sensor-idle-b",
+  "baselineSamples": 120,
+  "candidateSamples": 120,
+  "checks": [
+    {
+      "name": "elapsedMaxUs",
+      "unit": "us",
+      "baseline": 4416,
+      "candidate": 17143,
+      "baselineSamples": 120,
+      "candidateSamples": 120,
+      "minimumSamples": 100,
+      "p99IsObservedMax": false,
+      "change": 12727,
+      "tolerance": null,
+      "max": 10000,
+      "capExceeded": true,
+      "driftExceeded": false,
+      "trend": "worse",
+      "status": "fail"
+    },
+    {
+      "name": "missRate",
+      "unit": "fraction",
+      "baseline": 0,
+      "candidate": 0.008333333333333333,
+      "baselineSamples": 120,
+      "candidateSamples": 120,
+      "minimumSamples": 100,
+      "p99IsObservedMax": false,
+      "change": 0.008333333333333333,
+      "tolerance": null,
+      "max": 0,
+      "capExceeded": true,
+      "driftExceeded": false,
+      "trend": "worse",
+      "status": "fail"
+    },
+    {
+      "name": "workP99Us",
+      "unit": "us",
+      "baseline": 22,
+      "candidate": 16,
+      "baselineSamples": 120,
+      "candidateSamples": 120,
+      "minimumSamples": 100,
+      "p99IsObservedMax": false,
+      "change": -6,
+      "tolerance": 2000,
+      "max": 10000,
+      "capExceeded": false,
+      "driftExceeded": false,
+      "trend": "within-tolerance",
+      "status": "pass"
+    }
+  ],
+  "methodology": "Nearest-rank quantiles. Absolute limits are hard caps; relative and absolute tolerances apply to drift only."
+}

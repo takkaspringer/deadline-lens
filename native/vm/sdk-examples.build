@@ -1,0 +1,31 @@
+[virtual=x86_64,multiboot] boot = {
+    startup-x86 -D 8250
+    PATH=/proc/boot LD_LIBRARY_PATH=/proc/boot procnto-smp-instr
+}
+
+[+script] sdk-start = {
+    SYSNAME=nto
+    devc-ser8250 -E -F -b115200 -I8192 3f8,4 &
+    reopen /dev/ser1 10.0
+    periodic_sensor idle sensor-idle-a qemu-tcg-pc-1vcpu-256m
+    periodic_sensor loaded sensor-load-b qemu-tcg-pc-1vcpu-256m
+    periodic_sensor loaded sensor-load-a qemu-tcg-pc-1vcpu-256m
+    periodic_sensor idle sensor-idle-b qemu-tcg-pc-1vcpu-256m
+    ipc_control fixed ipc-fixed qemu-tcg-pc-1vcpu-256m
+    ipc_control inherit ipc-inherit qemu-tcg-pc-1vcpu-256m
+    periodic_sensor off overhead-off-a qemu-tcg-pc-1vcpu-256m
+    periodic_sensor on overhead-on-b qemu-tcg-pc-1vcpu-256m
+    periodic_sensor on overhead-on-a qemu-tcg-pc-1vcpu-256m
+    periodic_sensor off overhead-off-b qemu-tcg-pc-1vcpu-256m
+    cpp_check
+    display_msg DEADLINE_SDK_COMPLETE
+}
+
+/usr/lib/ldqnx-64.so.2=ldqnx-64.so.2
+libc.so
+libgcc_s.so.1
+libsecpol.so.1
+devc-ser8250
+[perms=0755] periodic_sensor=./periodic_sensor
+[perms=0755] ipc_control=./ipc_control
+[perms=0755] cpp_check=./cpp_check

@@ -1,0 +1,462 @@
+{
+  "driver": "Chrome via native browser control; full 24 s solo and 36 s relay with keyboard and on-screen pads",
+  "solo": {
+    "type": "gameDone",
+    "score1": 175,
+    "score2": 0,
+    "count": 2,
+    "match": {
+      "mode": "solo",
+      "difficulty": "standard",
+      "modeId": 1,
+      "difficultyId": 1,
+      "durationUs": 24000000,
+      "intervalUs": 2500000,
+      "cues": 9,
+      "windowUs": 400000
+    },
+    "events": [
+      {
+        "player": 1,
+        "timeUs": 2566300,
+        "inputId": "hit-0",
+        "source": "keyboard"
+      },
+      {
+        "player": 1,
+        "timeUs": 5137900,
+        "inputId": "hit-1",
+        "source": "touch"
+      }
+    ],
+    "rows": [
+      {
+        "type": "sample",
+        "index": 0,
+        "player": 1,
+        "inputUs": 2566300,
+        "releaseUs": 2590000,
+        "receivedUs": 2585578,
+        "wakeUs": 2590739,
+        "sendUs": 2590740,
+        "lowStartUs": 2590871,
+        "lowEndUs": 2591414,
+        "doneUs": 2591469,
+        "deadlineUs": 2600000,
+        "wakeDelayUs": 739,
+        "workUs": 543,
+        "ipcUs": 729,
+        "jitterUs": 0,
+        "miss": 0,
+        "priority": 12,
+        "points": 100,
+        "score1": 100,
+        "score2": 0,
+        "reason": "pass",
+        "cue": 1,
+        "offsetUs": 66300,
+        "grade": "perfect",
+        "inputId": "hit-0",
+        "source": "keyboard",
+        "hostReceivedMs": 2572.986600000062,
+        "hostSentMs": 2572.9905000000726,
+        "hostReplyMs": 2586.4370000000345,
+        "hostRttMs": 13.446499999961816
+      },
+      {
+        "type": "sample",
+        "index": 1,
+        "player": 1,
+        "inputUs": 5137900,
+        "releaseUs": 5170000,
+        "receivedUs": 5168032,
+        "wakeUs": 5171730,
+        "sendUs": 5171731,
+        "lowStartUs": 5172005,
+        "lowEndUs": 5172247,
+        "doneUs": 5172265,
+        "deadlineUs": 5180000,
+        "wakeDelayUs": 1730,
+        "workUs": 241,
+        "ipcUs": 534,
+        "jitterUs": 990,
+        "miss": 0,
+        "priority": 12,
+        "points": 75,
+        "score1": 175,
+        "score2": 0,
+        "reason": "pass",
+        "cue": 2,
+        "offsetUs": 137900,
+        "grade": "great",
+        "inputId": "hit-1",
+        "source": "touch",
+        "hostReceivedMs": 5144.977700000047,
+        "hostSentMs": 5144.981400000048,
+        "hostReplyMs": 5159.231400000048,
+        "hostRttMs": 14.25
+      }
+    ]
+  },
+  "relay": {
+    "type": "gameDone",
+    "score1": 75,
+    "score2": 75,
+    "count": 2,
+    "match": {
+      "mode": "relay",
+      "difficulty": "standard",
+      "modeId": 2,
+      "difficultyId": 1,
+      "durationUs": 36000000,
+      "intervalUs": 3000000,
+      "cues": 11,
+      "windowUs": 400000
+    },
+    "events": [
+      {
+        "player": 1,
+        "timeUs": 3162200,
+        "inputId": "hit-0",
+        "source": "keyboard"
+      },
+      {
+        "player": 2,
+        "timeUs": 6245000,
+        "inputId": "hit-1",
+        "source": "keyboard"
+      }
+    ],
+    "rows": [
+      {
+        "type": "sample",
+        "index": 0,
+        "player": 1,
+        "inputUs": 3162200,
+        "releaseUs": 3190000,
+        "receivedUs": 3181673,
+        "wakeUs": 3192205,
+        "sendUs": 3192206,
+        "lowStartUs": 3192298,
+        "lowEndUs": 3192716,
+        "doneUs": 3192780,
+        "deadlineUs": 3200000,
+        "wakeDelayUs": 2205,
+        "workUs": 418,
+        "ipcUs": 574,
+        "jitterUs": 0,
+        "miss": 0,
+        "priority": 12,
+        "points": 75,
+        "score1": 75,
+        "score2": 0,
+        "reason": "pass",
+        "cue": 1,
+        "offsetUs": 162200,
+        "grade": "great",
+        "inputId": "hit-0",
+        "source": "keyboard",
+        "hostReceivedMs": 3168.1903000000166,
+        "hostSentMs": 3168.1940999999642,
+        "hostReplyMs": 3187.1333999999333,
+        "hostRttMs": 18.93929999996908
+      },
+      {
+        "type": "sample",
+        "index": 1,
+        "player": 2,
+        "inputUs": 6245000,
+        "releaseUs": 6280000,
+        "receivedUs": 6274154,
+        "wakeUs": 6281491,
+        "sendUs": 6281491,
+        "lowStartUs": 6281571,
+        "lowEndUs": 6281809,
+        "doneUs": 6281826,
+        "deadlineUs": 6290000,
+        "wakeDelayUs": 1491,
+        "workUs": 237,
+        "ipcUs": 334,
+        "jitterUs": 715,
+        "miss": 0,
+        "priority": 12,
+        "points": 75,
+        "score1": 75,
+        "score2": 75,
+        "reason": "pass",
+        "cue": 2,
+        "offsetUs": 245000,
+        "grade": "great",
+        "inputId": "hit-1",
+        "source": "keyboard",
+        "hostReceivedMs": 6251.525299999979,
+        "hostSentMs": 6251.528599999961,
+        "hostReplyMs": 6266.9345999999205,
+        "hostRttMs": 15.405999999959022
+      }
+    ]
+  },
+  "comparison": {
+    "settings": {
+      "periodUs": 10000,
+      "loadUs": 12000,
+      "high": 12,
+      "count": 24
+    },
+    "events": [
+      {
+        "player": 1,
+        "timeUs": 3162200,
+        "inputId": "hit-0",
+        "source": "keyboard"
+      },
+      {
+        "player": 2,
+        "timeUs": 6245000,
+        "inputId": "hit-1",
+        "source": "keyboard"
+      }
+    ],
+    "runs": {
+      "fixed": [
+        {
+          "type": "sample",
+          "index": 0,
+          "player": 1,
+          "inputUs": 3162200,
+          "releaseUs": 3162200,
+          "receivedUs": 3172581,
+          "wakeUs": 3172581,
+          "sendUs": 3172664,
+          "lowStartUs": 3184791,
+          "lowEndUs": 3185018,
+          "doneUs": 3185060,
+          "deadlineUs": 3172200,
+          "wakeDelayUs": 10381,
+          "workUs": 226,
+          "ipcUs": 12395,
+          "jitterUs": 0,
+          "miss": 1,
+          "priority": 10,
+          "points": 37,
+          "score1": 37,
+          "score2": 0,
+          "reason": "deadline",
+          "cue": 1,
+          "offsetUs": 162200,
+          "grade": "great",
+          "middleReadyUs": 3172582,
+          "middleStartUs": 3172729,
+          "middleEndUs": 3184746,
+          "mode": "fixed"
+        },
+        {
+          "type": "sample",
+          "index": 1,
+          "player": 2,
+          "inputUs": 6245000,
+          "releaseUs": 6245000,
+          "receivedUs": 6255642,
+          "wakeUs": 6255642,
+          "sendUs": 6255684,
+          "lowStartUs": 6267822,
+          "lowEndUs": 6268085,
+          "doneUs": 6268106,
+          "deadlineUs": 6255000,
+          "wakeDelayUs": 10642,
+          "workUs": 262,
+          "ipcUs": 12422,
+          "jitterUs": 261,
+          "miss": 1,
+          "priority": 10,
+          "points": 37,
+          "score1": 37,
+          "score2": 37,
+          "reason": "deadline",
+          "cue": 2,
+          "offsetUs": 245000,
+          "grade": "great",
+          "middleReadyUs": 6255644,
+          "middleStartUs": 6255755,
+          "middleEndUs": 6267764,
+          "mode": "fixed"
+        }
+      ],
+      "inherit": [
+        {
+          "type": "sample",
+          "index": 0,
+          "player": 1,
+          "inputUs": 3162200,
+          "releaseUs": 3162200,
+          "receivedUs": 3172928,
+          "wakeUs": 3172928,
+          "sendUs": 3172962,
+          "lowStartUs": 3173028,
+          "lowEndUs": 3173209,
+          "doneUs": 3173223,
+          "deadlineUs": 3172200,
+          "wakeDelayUs": 10728,
+          "workUs": 181,
+          "ipcUs": 260,
+          "jitterUs": 0,
+          "miss": 1,
+          "priority": 12,
+          "points": 37,
+          "score1": 37,
+          "score2": 0,
+          "reason": "deadline",
+          "cue": 1,
+          "offsetUs": 162200,
+          "grade": "great",
+          "middleReadyUs": 3172929,
+          "middleStartUs": 3173237,
+          "middleEndUs": 3185279,
+          "mode": "inherit"
+        },
+        {
+          "type": "sample",
+          "index": 1,
+          "player": 2,
+          "inputUs": 6245000,
+          "releaseUs": 6245000,
+          "receivedUs": 6254816,
+          "wakeUs": 6254816,
+          "sendUs": 6254849,
+          "lowStartUs": 6254909,
+          "lowEndUs": 6255082,
+          "doneUs": 6255094,
+          "deadlineUs": 6255000,
+          "wakeDelayUs": 9816,
+          "workUs": 172,
+          "ipcUs": 245,
+          "jitterUs": 912,
+          "miss": 1,
+          "priority": 12,
+          "points": 37,
+          "score1": 37,
+          "score2": 37,
+          "reason": "deadline",
+          "cue": 2,
+          "offsetUs": 245000,
+          "grade": "great",
+          "middleReadyUs": 6254817,
+          "middleStartUs": 6255108,
+          "middleEndUs": 6267147,
+          "mode": "inherit"
+        }
+      ]
+    },
+    "guest": {
+      "type": "hello",
+      "system": "QNX",
+      "release": "8.0.0",
+      "version": "2026/10/30-09:10:05EDT",
+      "machine": "x86pc",
+      "compiler": "ntox86_64-gcc (QNX8.0.0-ra7e8d3cd2255b7b0fd7ed75b5fd7082edd813c9d-1008) 12.2.0",
+      "target": "gcc_ntox86_64"
+    },
+    "match": {
+      "mode": "relay",
+      "difficulty": "standard",
+      "modeId": 2,
+      "difficultyId": 1,
+      "durationUs": 36000000,
+      "intervalUs": 3000000,
+      "cues": 11,
+      "windowUs": 400000
+    },
+    "experiment": {
+      "experimentId": "4286dbb9-c41c-4cf0-8109-41012bbaf237",
+      "startedAt": "2026-12-11T01:47:17.396Z",
+      "scheduling": "FIFO",
+      "guestConfiguration": {
+        "emulator": "QEMU TCG",
+        "vcpus": 1,
+        "memoryMiB": 256
+      },
+      "finishedAt": "2026-12-11T01:47:29.975Z",
+      "hostWallMs": 12579
+    },
+    "statistics": {
+      "fixed": {
+        "samples": 2,
+        "misses": 2,
+        "spanUs": 3105906,
+        "metrics": {
+          "ipcUs": {
+            "n": 2,
+            "mean": 12408.5,
+            "p50": 12395,
+            "p95": 12422,
+            "p99": 12422,
+            "max": 12422
+          },
+          "wakeDelayUs": {
+            "n": 2,
+            "mean": 10511.5,
+            "p50": 10381,
+            "p95": 10642,
+            "p99": 10642,
+            "max": 10642
+          },
+          "workUs": {
+            "n": 2,
+            "mean": 244,
+            "p50": 226,
+            "p95": 262,
+            "p99": 262,
+            "max": 262
+          },
+          "jitterUs": {
+            "n": 1,
+            "mean": 261,
+            "p50": 261,
+            "p95": 261,
+            "p99": 261,
+            "max": 261
+          }
+        }
+      },
+      "inherit": {
+        "samples": 2,
+        "misses": 2,
+        "spanUs": 3092894,
+        "metrics": {
+          "ipcUs": {
+            "n": 2,
+            "mean": 252.5,
+            "p50": 245,
+            "p95": 260,
+            "p99": 260,
+            "max": 260
+          },
+          "wakeDelayUs": {
+            "n": 2,
+            "mean": 10272,
+            "p50": 9816,
+            "p95": 10728,
+            "p99": 10728,
+            "max": 10728
+          },
+          "workUs": {
+            "n": 2,
+            "mean": 176.5,
+            "p50": 172,
+            "p95": 181,
+            "p99": 181,
+            "max": 181
+          },
+          "jitterUs": {
+            "n": 1,
+            "mean": 912,
+            "p50": 912,
+            "p95": 912,
+            "p99": 912,
+            "max": 912
+          }
+        }
+      }
+    }
+  }
+}

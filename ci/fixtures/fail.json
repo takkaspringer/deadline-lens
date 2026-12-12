@@ -1,0 +1,2557 @@
+{
+  "schema": "deadline-lens/r3-run/v1",
+  "id": "fixture-fail",
+  "source": "educational-simulation",
+  "unit": "us",
+  "clock": "simulated-monotonic",
+  "environment": {
+    "model": "single-core-ipc-v1"
+  },
+  "settings": {
+    "periodUs": 20000,
+    "deadlineUs": 10000,
+    "count": 24,
+    "loadUs": 12000,
+    "loadEvery": 1,
+    "serviceUs": 450,
+    "priorityLow": 10,
+    "priorityMid": 11,
+    "priorityHigh": 12,
+    "seed": 42,
+    "timeoutUs": 32000,
+    "delayUs": 0,
+    "faultEvery": 4,
+    "quantumUs": 3000,
+    "policy": "FIFO",
+    "input": "regular",
+    "fault": "none",
+    "inherit": true
+  },
+  "status": "complete",
+  "softwareVersion": "r3-staging.3",
+  "startedAt": "2026-12-11T00:00:00.000Z",
+  "endedAt": "2026-12-11T00:00:00.000Z",
+  "durationUs": 480000,
+  "samples": [
+    {
+      "id": 1,
+      "inputId": "1",
+      "releaseUs": 0,
+      "deadlineUs": 10000,
+      "inputAtUs": 10,
+      "wakeAtUs": 10,
+      "sendAtUs": 60,
+      "receiveAtUs": 60,
+      "replyAtUs": 3512,
+      "elapsedUs": 3512,
+      "wakeUs": 0,
+      "ipcUs": 3452,
+      "workUs": 452,
+      "jitterUs": null,
+      "transportUs": 10,
+      "queueWaitUs": 0,
+      "cancelled": false,
+      "timeout": false,
+      "missed": false,
+      "queueDepth": 0,
+      "fault": null,
+      "events": [
+        {
+          "at": 0,
+          "kind": "release",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 10,
+          "kind": "arrival",
+          "lane": "link",
+          "basis": "simulated"
+        },
+        {
+          "at": 10,
+          "kind": "wake",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 10,
+          "end": 60,
+          "kind": "running",
+          "lane": "high",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 60,
+          "kind": "send",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 60,
+          "kind": "receive",
+          "lane": "low",
+          "basis": "simulated"
+        },
+        {
+          "at": 60,
+          "kind": "priority-change",
+          "lane": "low",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 60,
+          "end": 512,
+          "kind": "running",
+          "lane": "low",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 60,
+          "end": 3512,
+          "kind": "blocked",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 3512,
+          "kind": "reply",
+          "lane": "low",
+          "basis": "simulated"
+        },
+        {
+          "at": 512,
+          "end": 12512,
+          "kind": "running",
+          "lane": "middle",
+          "basis": "simulated",
+          "detail": 11
+        },
+        {
+          "at": 10000,
+          "kind": "deadline",
+          "lane": "high",
+          "basis": "simulated"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "inputId": "2",
+      "releaseUs": 20000,
+      "deadlineUs": 30000,
+      "inputAtUs": 20023,
+      "wakeAtUs": 20023,
+      "sendAtUs": 20073,
+      "receiveAtUs": 20073,
+      "replyAtUs": 23528,
+      "elapsedUs": 3528,
+      "wakeUs": 0,
+      "ipcUs": 3455,
+      "workUs": 455,
+      "jitterUs": 0,
+      "transportUs": 23,
+      "queueWaitUs": 0,
+      "cancelled": false,
+      "timeout": false,
+      "missed": false,
+      "queueDepth": 0,
+      "fault": null,
+      "events": [
+        {
+          "at": 20000,
+          "kind": "release",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 20023,
+          "kind": "arrival",
+          "lane": "link",
+          "basis": "simulated"
+        },
+        {
+          "at": 20023,
+          "kind": "wake",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 20023,
+          "end": 20073,
+          "kind": "running",
+          "lane": "high",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 20073,
+          "kind": "send",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 20073,
+          "kind": "receive",
+          "lane": "low",
+          "basis": "simulated"
+        },
+        {
+          "at": 20073,
+          "kind": "priority-change",
+          "lane": "low",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 20073,
+          "end": 20528,
+          "kind": "running",
+          "lane": "low",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 20073,
+          "end": 23528,
+          "kind": "blocked",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 23528,
+          "kind": "reply",
+          "lane": "low",
+          "basis": "simulated"
+        },
+        {
+          "at": 20528,
+          "end": 32528,
+          "kind": "running",
+          "lane": "middle",
+          "basis": "simulated",
+          "detail": 11
+        },
+        {
+          "at": 30000,
+          "kind": "deadline",
+          "lane": "high",
+          "basis": "simulated"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "inputId": "3",
+      "releaseUs": 40000,
+      "deadlineUs": 50000,
+      "inputAtUs": 40015,
+      "wakeAtUs": 40015,
+      "sendAtUs": 40065,
+      "receiveAtUs": 40065,
+      "replyAtUs": 43515,
+      "elapsedUs": 3515,
+      "wakeUs": 0,
+      "ipcUs": 3450,
+      "workUs": 450,
+      "jitterUs": 0,
+      "transportUs": 15,
+      "queueWaitUs": 0,
+      "cancelled": false,
+      "timeout": false,
+      "missed": false,
+      "queueDepth": 0,
+      "fault": null,
+      "events": [
+        {
+          "at": 40000,
+          "kind": "release",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 40015,
+          "kind": "arrival",
+          "lane": "link",
+          "basis": "simulated"
+        },
+        {
+          "at": 40015,
+          "kind": "wake",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 40015,
+          "end": 40065,
+          "kind": "running",
+          "lane": "high",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 40065,
+          "kind": "send",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 40065,
+          "kind": "receive",
+          "lane": "low",
+          "basis": "simulated"
+        },
+        {
+          "at": 40065,
+          "kind": "priority-change",
+          "lane": "low",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 40065,
+          "end": 40515,
+          "kind": "running",
+          "lane": "low",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 40065,
+          "end": 43515,
+          "kind": "blocked",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 43515,
+          "kind": "reply",
+          "lane": "low",
+          "basis": "simulated"
+        },
+        {
+          "at": 40515,
+          "end": 52515,
+          "kind": "running",
+          "lane": "middle",
+          "basis": "simulated",
+          "detail": 11
+        },
+        {
+          "at": 50000,
+          "kind": "deadline",
+          "lane": "high",
+          "basis": "simulated"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "inputId": "4",
+      "releaseUs": 60000,
+      "deadlineUs": 70000,
+      "inputAtUs": 60017,
+      "wakeAtUs": 60017,
+      "sendAtUs": 60067,
+      "receiveAtUs": 60067,
+      "replyAtUs": 63519,
+      "elapsedUs": 3519,
+      "wakeUs": 0,
+      "ipcUs": 3452,
+      "workUs": 452,
+      "jitterUs": 0,
+      "transportUs": 17,
+      "queueWaitUs": 0,
+      "cancelled": false,
+      "timeout": false,
+      "missed": false,
+      "queueDepth": 0,
+      "fault": null,
+      "events": [
+        {
+          "at": 60000,
+          "kind": "release",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 60017,
+          "kind": "arrival",
+          "lane": "link",
+          "basis": "simulated"
+        },
+        {
+          "at": 60017,
+          "kind": "wake",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 60017,
+          "end": 60067,
+          "kind": "running",
+          "lane": "high",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 60067,
+          "kind": "send",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 60067,
+          "kind": "receive",
+          "lane": "low",
+          "basis": "simulated"
+        },
+        {
+          "at": 60067,
+          "kind": "priority-change",
+          "lane": "low",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 60067,
+          "end": 60519,
+          "kind": "running",
+          "lane": "low",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 60067,
+          "end": 63519,
+          "kind": "blocked",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 63519,
+          "kind": "reply",
+          "lane": "low",
+          "basis": "simulated"
+        },
+        {
+          "at": 60519,
+          "end": 72519,
+          "kind": "running",
+          "lane": "middle",
+          "basis": "simulated",
+          "detail": 11
+        },
+        {
+          "at": 70000,
+          "kind": "deadline",
+          "lane": "high",
+          "basis": "simulated"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "inputId": "5",
+      "releaseUs": 80000,
+      "deadlineUs": 90000,
+      "inputAtUs": 80034,
+      "wakeAtUs": 80034,
+      "sendAtUs": 80084,
+      "receiveAtUs": 80084,
+      "replyAtUs": 83557,
+      "elapsedUs": 3557,
+      "wakeUs": 0,
+      "ipcUs": 3473,
+      "workUs": 473,
+      "jitterUs": 0,
+      "transportUs": 34,
+      "queueWaitUs": 0,
+      "cancelled": false,
+      "timeout": false,
+      "missed": false,
+      "queueDepth": 0,
+      "fault": null,
+      "events": [
+        {
+          "at": 80000,
+          "kind": "release",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 80034,
+          "kind": "arrival",
+          "lane": "link",
+          "basis": "simulated"
+        },
+        {
+          "at": 80034,
+          "kind": "wake",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 80034,
+          "end": 80084,
+          "kind": "running",
+          "lane": "high",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 80084,
+          "kind": "send",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 80084,
+          "kind": "receive",
+          "lane": "low",
+          "basis": "simulated"
+        },
+        {
+          "at": 80084,
+          "kind": "priority-change",
+          "lane": "low",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 80084,
+          "end": 80557,
+          "kind": "running",
+          "lane": "low",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 80084,
+          "end": 83557,
+          "kind": "blocked",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 83557,
+          "kind": "reply",
+          "lane": "low",
+          "basis": "simulated"
+        },
+        {
+          "at": 80557,
+          "end": 92557,
+          "kind": "running",
+          "lane": "middle",
+          "basis": "simulated",
+          "detail": 11
+        },
+        {
+          "at": 90000,
+          "kind": "deadline",
+          "lane": "high",
+          "basis": "simulated"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "inputId": "6",
+      "releaseUs": 100000,
+      "deadlineUs": 110000,
+      "inputAtUs": 100034,
+      "wakeAtUs": 100034,
+      "sendAtUs": 100084,
+      "receiveAtUs": 100084,
+      "replyAtUs": 103545,
+      "elapsedUs": 3545,
+      "wakeUs": 0,
+      "ipcUs": 3461,
+      "workUs": 461,
+      "jitterUs": 0,
+      "transportUs": 34,
+      "queueWaitUs": 0,
+      "cancelled": false,
+      "timeout": false,
+      "missed": false,
+      "queueDepth": 0,
+      "fault": null,
+      "events": [
+        {
+          "at": 100000,
+          "kind": "release",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 100034,
+          "kind": "arrival",
+          "lane": "link",
+          "basis": "simulated"
+        },
+        {
+          "at": 100034,
+          "kind": "wake",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 100034,
+          "end": 100084,
+          "kind": "running",
+          "lane": "high",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 100084,
+          "kind": "send",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 100084,
+          "kind": "receive",
+          "lane": "low",
+          "basis": "simulated"
+        },
+        {
+          "at": 100084,
+          "kind": "priority-change",
+          "lane": "low",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 100084,
+          "end": 100545,
+          "kind": "running",
+          "lane": "low",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 100084,
+          "end": 103545,
+          "kind": "blocked",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 103545,
+          "kind": "reply",
+          "lane": "low",
+          "basis": "simulated"
+        },
+        {
+          "at": 100545,
+          "end": 112545,
+          "kind": "running",
+          "lane": "middle",
+          "basis": "simulated",
+          "detail": 11
+        },
+        {
+          "at": 110000,
+          "kind": "deadline",
+          "lane": "high",
+          "basis": "simulated"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "inputId": "7",
+      "releaseUs": 120000,
+      "deadlineUs": 130000,
+      "inputAtUs": 120025,
+      "wakeAtUs": 120025,
+      "sendAtUs": 120075,
+      "receiveAtUs": 120075,
+      "replyAtUs": 123545,
+      "elapsedUs": 3545,
+      "wakeUs": 0,
+      "ipcUs": 3470,
+      "workUs": 470,
+      "jitterUs": 0,
+      "transportUs": 25,
+      "queueWaitUs": 0,
+      "cancelled": false,
+      "timeout": false,
+      "missed": false,
+      "queueDepth": 0,
+      "fault": null,
+      "events": [
+        {
+          "at": 120000,
+          "kind": "release",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 120025,
+          "kind": "arrival",
+          "lane": "link",
+          "basis": "simulated"
+        },
+        {
+          "at": 120025,
+          "kind": "wake",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 120025,
+          "end": 120075,
+          "kind": "running",
+          "lane": "high",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 120075,
+          "kind": "send",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 120075,
+          "kind": "receive",
+          "lane": "low",
+          "basis": "simulated"
+        },
+        {
+          "at": 120075,
+          "kind": "priority-change",
+          "lane": "low",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 120075,
+          "end": 120545,
+          "kind": "running",
+          "lane": "low",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 120075,
+          "end": 123545,
+          "kind": "blocked",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 123545,
+          "kind": "reply",
+          "lane": "low",
+          "basis": "simulated"
+        },
+        {
+          "at": 120545,
+          "end": 132545,
+          "kind": "running",
+          "lane": "middle",
+          "basis": "simulated",
+          "detail": 11
+        },
+        {
+          "at": 130000,
+          "kind": "deadline",
+          "lane": "high",
+          "basis": "simulated"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "inputId": "8",
+      "releaseUs": 140000,
+      "deadlineUs": 150000,
+      "inputAtUs": 140023,
+      "wakeAtUs": 140023,
+      "sendAtUs": 140073,
+      "receiveAtUs": 140073,
+      "replyAtUs": 143525,
+      "elapsedUs": 3525,
+      "wakeUs": 0,
+      "ipcUs": 3452,
+      "workUs": 452,
+      "jitterUs": 0,
+      "transportUs": 23,
+      "queueWaitUs": 0,
+      "cancelled": false,
+      "timeout": false,
+      "missed": false,
+      "queueDepth": 0,
+      "fault": null,
+      "events": [
+        {
+          "at": 140000,
+          "kind": "release",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 140023,
+          "kind": "arrival",
+          "lane": "link",
+          "basis": "simulated"
+        },
+        {
+          "at": 140023,
+          "kind": "wake",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 140023,
+          "end": 140073,
+          "kind": "running",
+          "lane": "high",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 140073,
+          "kind": "send",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 140073,
+          "kind": "receive",
+          "lane": "low",
+          "basis": "simulated"
+        },
+        {
+          "at": 140073,
+          "kind": "priority-change",
+          "lane": "low",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 140073,
+          "end": 140525,
+          "kind": "running",
+          "lane": "low",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 140073,
+          "end": 143525,
+          "kind": "blocked",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 143525,
+          "kind": "reply",
+          "lane": "low",
+          "basis": "simulated"
+        },
+        {
+          "at": 140525,
+          "end": 152525,
+          "kind": "running",
+          "lane": "middle",
+          "basis": "simulated",
+          "detail": 11
+        },
+        {
+          "at": 150000,
+          "kind": "deadline",
+          "lane": "high",
+          "basis": "simulated"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "inputId": "9",
+      "releaseUs": 160000,
+      "deadlineUs": 170000,
+      "inputAtUs": 160005,
+      "wakeAtUs": 160005,
+      "sendAtUs": 160055,
+      "receiveAtUs": 160055,
+      "replyAtUs": 163527,
+      "elapsedUs": 3527,
+      "wakeUs": 0,
+      "ipcUs": 3472,
+      "workUs": 472,
+      "jitterUs": 0,
+      "transportUs": 5,
+      "queueWaitUs": 0,
+      "cancelled": false,
+      "timeout": false,
+      "missed": false,
+      "queueDepth": 0,
+      "fault": null,
+      "events": [
+        {
+          "at": 160000,
+          "kind": "release",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 160005,
+          "kind": "arrival",
+          "lane": "link",
+          "basis": "simulated"
+        },
+        {
+          "at": 160005,
+          "kind": "wake",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 160005,
+          "end": 160055,
+          "kind": "running",
+          "lane": "high",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 160055,
+          "kind": "send",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 160055,
+          "kind": "receive",
+          "lane": "low",
+          "basis": "simulated"
+        },
+        {
+          "at": 160055,
+          "kind": "priority-change",
+          "lane": "low",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 160055,
+          "end": 160527,
+          "kind": "running",
+          "lane": "low",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 160055,
+          "end": 163527,
+          "kind": "blocked",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 163527,
+          "kind": "reply",
+          "lane": "low",
+          "basis": "simulated"
+        },
+        {
+          "at": 160527,
+          "end": 172527,
+          "kind": "running",
+          "lane": "middle",
+          "basis": "simulated",
+          "detail": 11
+        },
+        {
+          "at": 170000,
+          "kind": "deadline",
+          "lane": "high",
+          "basis": "simulated"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "inputId": "10",
+      "releaseUs": 180000,
+      "deadlineUs": 190000,
+      "inputAtUs": 180036,
+      "wakeAtUs": 180036,
+      "sendAtUs": 180086,
+      "receiveAtUs": 180086,
+      "replyAtUs": 183557,
+      "elapsedUs": 3557,
+      "wakeUs": 0,
+      "ipcUs": 3471,
+      "workUs": 471,
+      "jitterUs": 0,
+      "transportUs": 36,
+      "queueWaitUs": 0,
+      "cancelled": false,
+      "timeout": false,
+      "missed": false,
+      "queueDepth": 0,
+      "fault": null,
+      "events": [
+        {
+          "at": 180000,
+          "kind": "release",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 180036,
+          "kind": "arrival",
+          "lane": "link",
+          "basis": "simulated"
+        },
+        {
+          "at": 180036,
+          "kind": "wake",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 180036,
+          "end": 180086,
+          "kind": "running",
+          "lane": "high",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 180086,
+          "kind": "send",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 180086,
+          "kind": "receive",
+          "lane": "low",
+          "basis": "simulated"
+        },
+        {
+          "at": 180086,
+          "kind": "priority-change",
+          "lane": "low",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 180086,
+          "end": 180557,
+          "kind": "running",
+          "lane": "low",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 180086,
+          "end": 183557,
+          "kind": "blocked",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 183557,
+          "kind": "reply",
+          "lane": "low",
+          "basis": "simulated"
+        },
+        {
+          "at": 180557,
+          "end": 192557,
+          "kind": "running",
+          "lane": "middle",
+          "basis": "simulated",
+          "detail": 11
+        },
+        {
+          "at": 190000,
+          "kind": "deadline",
+          "lane": "high",
+          "basis": "simulated"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "inputId": "11",
+      "releaseUs": 200000,
+      "deadlineUs": 210000,
+      "inputAtUs": 200022,
+      "wakeAtUs": 200022,
+      "sendAtUs": 200072,
+      "receiveAtUs": 200072,
+      "replyAtUs": 203526,
+      "elapsedUs": 3526,
+      "wakeUs": 0,
+      "ipcUs": 3454,
+      "workUs": 454,
+      "jitterUs": 0,
+      "transportUs": 22,
+      "queueWaitUs": 0,
+      "cancelled": false,
+      "timeout": false,
+      "missed": false,
+      "queueDepth": 0,
+      "fault": null,
+      "events": [
+        {
+          "at": 200000,
+          "kind": "release",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 200022,
+          "kind": "arrival",
+          "lane": "link",
+          "basis": "simulated"
+        },
+        {
+          "at": 200022,
+          "kind": "wake",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 200022,
+          "end": 200072,
+          "kind": "running",
+          "lane": "high",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 200072,
+          "kind": "send",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 200072,
+          "kind": "receive",
+          "lane": "low",
+          "basis": "simulated"
+        },
+        {
+          "at": 200072,
+          "kind": "priority-change",
+          "lane": "low",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 200072,
+          "end": 200526,
+          "kind": "running",
+          "lane": "low",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 200072,
+          "end": 203526,
+          "kind": "blocked",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 203526,
+          "kind": "reply",
+          "lane": "low",
+          "basis": "simulated"
+        },
+        {
+          "at": 200526,
+          "end": 212526,
+          "kind": "running",
+          "lane": "middle",
+          "basis": "simulated",
+          "detail": 11
+        },
+        {
+          "at": 210000,
+          "kind": "deadline",
+          "lane": "high",
+          "basis": "simulated"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "inputId": "12",
+      "releaseUs": 220000,
+      "deadlineUs": 230000,
+      "inputAtUs": 220022,
+      "wakeAtUs": 220022,
+      "sendAtUs": 220072,
+      "receiveAtUs": 220072,
+      "replyAtUs": 223528,
+      "elapsedUs": 3528,
+      "wakeUs": 0,
+      "ipcUs": 3456,
+      "workUs": 456,
+      "jitterUs": 0,
+      "transportUs": 22,
+      "queueWaitUs": 0,
+      "cancelled": false,
+      "timeout": false,
+      "missed": false,
+      "queueDepth": 0,
+      "fault": null,
+      "events": [
+        {
+          "at": 220000,
+          "kind": "release",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 220022,
+          "kind": "arrival",
+          "lane": "link",
+          "basis": "simulated"
+        },
+        {
+          "at": 220022,
+          "kind": "wake",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 220022,
+          "end": 220072,
+          "kind": "running",
+          "lane": "high",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 220072,
+          "kind": "send",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 220072,
+          "kind": "receive",
+          "lane": "low",
+          "basis": "simulated"
+        },
+        {
+          "at": 220072,
+          "kind": "priority-change",
+          "lane": "low",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 220072,
+          "end": 220528,
+          "kind": "running",
+          "lane": "low",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 220072,
+          "end": 223528,
+          "kind": "blocked",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 223528,
+          "kind": "reply",
+          "lane": "low",
+          "basis": "simulated"
+        },
+        {
+          "at": 220528,
+          "end": 232528,
+          "kind": "running",
+          "lane": "middle",
+          "basis": "simulated",
+          "detail": 11
+        },
+        {
+          "at": 230000,
+          "kind": "deadline",
+          "lane": "high",
+          "basis": "simulated"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "inputId": "13",
+      "releaseUs": 240000,
+      "deadlineUs": 250000,
+      "inputAtUs": 240037,
+      "wakeAtUs": 240037,
+      "sendAtUs": 240087,
+      "receiveAtUs": 240087,
+      "replyAtUs": 243556,
+      "elapsedUs": 3556,
+      "wakeUs": 0,
+      "ipcUs": 3469,
+      "workUs": 469,
+      "jitterUs": 0,
+      "transportUs": 37,
+      "queueWaitUs": 0,
+      "cancelled": false,
+      "timeout": false,
+      "missed": false,
+      "queueDepth": 0,
+      "fault": null,
+      "events": [
+        {
+          "at": 240000,
+          "kind": "release",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 240037,
+          "kind": "arrival",
+          "lane": "link",
+          "basis": "simulated"
+        },
+        {
+          "at": 240037,
+          "kind": "wake",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 240037,
+          "end": 240087,
+          "kind": "running",
+          "lane": "high",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 240087,
+          "kind": "send",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 240087,
+          "kind": "receive",
+          "lane": "low",
+          "basis": "simulated"
+        },
+        {
+          "at": 240087,
+          "kind": "priority-change",
+          "lane": "low",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 240087,
+          "end": 240556,
+          "kind": "running",
+          "lane": "low",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 240087,
+          "end": 243556,
+          "kind": "blocked",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 243556,
+          "kind": "reply",
+          "lane": "low",
+          "basis": "simulated"
+        },
+        {
+          "at": 240556,
+          "end": 252556,
+          "kind": "running",
+          "lane": "middle",
+          "basis": "simulated",
+          "detail": 11
+        },
+        {
+          "at": 250000,
+          "kind": "deadline",
+          "lane": "high",
+          "basis": "simulated"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "inputId": "14",
+      "releaseUs": 260000,
+      "deadlineUs": 270000,
+      "inputAtUs": 260006,
+      "wakeAtUs": 260006,
+      "sendAtUs": 260056,
+      "receiveAtUs": 260056,
+      "replyAtUs": 263525,
+      "elapsedUs": 3525,
+      "wakeUs": 0,
+      "ipcUs": 3469,
+      "workUs": 469,
+      "jitterUs": 0,
+      "transportUs": 6,
+      "queueWaitUs": 0,
+      "cancelled": false,
+      "timeout": false,
+      "missed": false,
+      "queueDepth": 0,
+      "fault": null,
+      "events": [
+        {
+          "at": 260000,
+          "kind": "release",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 260006,
+          "kind": "arrival",
+          "lane": "link",
+          "basis": "simulated"
+        },
+        {
+          "at": 260006,
+          "kind": "wake",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 260006,
+          "end": 260056,
+          "kind": "running",
+          "lane": "high",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 260056,
+          "kind": "send",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 260056,
+          "kind": "receive",
+          "lane": "low",
+          "basis": "simulated"
+        },
+        {
+          "at": 260056,
+          "kind": "priority-change",
+          "lane": "low",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 260056,
+          "end": 260525,
+          "kind": "running",
+          "lane": "low",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 260056,
+          "end": 263525,
+          "kind": "blocked",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 263525,
+          "kind": "reply",
+          "lane": "low",
+          "basis": "simulated"
+        },
+        {
+          "at": 260525,
+          "end": 272525,
+          "kind": "running",
+          "lane": "middle",
+          "basis": "simulated",
+          "detail": 11
+        },
+        {
+          "at": 270000,
+          "kind": "deadline",
+          "lane": "high",
+          "basis": "simulated"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "inputId": "15",
+      "releaseUs": 280000,
+      "deadlineUs": 290000,
+      "inputAtUs": 280018,
+      "wakeAtUs": 280018,
+      "sendAtUs": 280068,
+      "receiveAtUs": 280068,
+      "replyAtUs": 283519,
+      "elapsedUs": 3519,
+      "wakeUs": 0,
+      "ipcUs": 3451,
+      "workUs": 451,
+      "jitterUs": 0,
+      "transportUs": 18,
+      "queueWaitUs": 0,
+      "cancelled": false,
+      "timeout": false,
+      "missed": false,
+      "queueDepth": 0,
+      "fault": null,
+      "events": [
+        {
+          "at": 280000,
+          "kind": "release",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 280018,
+          "kind": "arrival",
+          "lane": "link",
+          "basis": "simulated"
+        },
+        {
+          "at": 280018,
+          "kind": "wake",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 280018,
+          "end": 280068,
+          "kind": "running",
+          "lane": "high",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 280068,
+          "kind": "send",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 280068,
+          "kind": "receive",
+          "lane": "low",
+          "basis": "simulated"
+        },
+        {
+          "at": 280068,
+          "kind": "priority-change",
+          "lane": "low",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 280068,
+          "end": 280519,
+          "kind": "running",
+          "lane": "low",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 280068,
+          "end": 283519,
+          "kind": "blocked",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 283519,
+          "kind": "reply",
+          "lane": "low",
+          "basis": "simulated"
+        },
+        {
+          "at": 280519,
+          "end": 292519,
+          "kind": "running",
+          "lane": "middle",
+          "basis": "simulated",
+          "detail": 11
+        },
+        {
+          "at": 290000,
+          "kind": "deadline",
+          "lane": "high",
+          "basis": "simulated"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "inputId": "16",
+      "releaseUs": 300000,
+      "deadlineUs": 310000,
+      "inputAtUs": 300000,
+      "wakeAtUs": 300000,
+      "sendAtUs": 300050,
+      "receiveAtUs": 300050,
+      "replyAtUs": 303512,
+      "elapsedUs": 3512,
+      "wakeUs": 0,
+      "ipcUs": 3462,
+      "workUs": 462,
+      "jitterUs": 0,
+      "transportUs": 0,
+      "queueWaitUs": 0,
+      "cancelled": false,
+      "timeout": false,
+      "missed": false,
+      "queueDepth": 0,
+      "fault": null,
+      "events": [
+        {
+          "at": 300000,
+          "kind": "release",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 300000,
+          "kind": "arrival",
+          "lane": "link",
+          "basis": "simulated"
+        },
+        {
+          "at": 300000,
+          "kind": "wake",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 300000,
+          "end": 300050,
+          "kind": "running",
+          "lane": "high",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 300050,
+          "kind": "send",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 300050,
+          "kind": "receive",
+          "lane": "low",
+          "basis": "simulated"
+        },
+        {
+          "at": 300050,
+          "kind": "priority-change",
+          "lane": "low",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 300050,
+          "end": 300512,
+          "kind": "running",
+          "lane": "low",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 300050,
+          "end": 303512,
+          "kind": "blocked",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 303512,
+          "kind": "reply",
+          "lane": "low",
+          "basis": "simulated"
+        },
+        {
+          "at": 300512,
+          "end": 312512,
+          "kind": "running",
+          "lane": "middle",
+          "basis": "simulated",
+          "detail": 11
+        },
+        {
+          "at": 310000,
+          "kind": "deadline",
+          "lane": "high",
+          "basis": "simulated"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "inputId": "17",
+      "releaseUs": 320000,
+      "deadlineUs": 330000,
+      "inputAtUs": 320033,
+      "wakeAtUs": 320033,
+      "sendAtUs": 320083,
+      "receiveAtUs": 320083,
+      "replyAtUs": 323553,
+      "elapsedUs": 3553,
+      "wakeUs": 0,
+      "ipcUs": 3470,
+      "workUs": 470,
+      "jitterUs": 0,
+      "transportUs": 33,
+      "queueWaitUs": 0,
+      "cancelled": false,
+      "timeout": false,
+      "missed": false,
+      "queueDepth": 0,
+      "fault": null,
+      "events": [
+        {
+          "at": 320000,
+          "kind": "release",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 320033,
+          "kind": "arrival",
+          "lane": "link",
+          "basis": "simulated"
+        },
+        {
+          "at": 320033,
+          "kind": "wake",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 320033,
+          "end": 320083,
+          "kind": "running",
+          "lane": "high",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 320083,
+          "kind": "send",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 320083,
+          "kind": "receive",
+          "lane": "low",
+          "basis": "simulated"
+        },
+        {
+          "at": 320083,
+          "kind": "priority-change",
+          "lane": "low",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 320083,
+          "end": 320553,
+          "kind": "running",
+          "lane": "low",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 320083,
+          "end": 323553,
+          "kind": "blocked",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 323553,
+          "kind": "reply",
+          "lane": "low",
+          "basis": "simulated"
+        },
+        {
+          "at": 320553,
+          "end": 332553,
+          "kind": "running",
+          "lane": "middle",
+          "basis": "simulated",
+          "detail": 11
+        },
+        {
+          "at": 330000,
+          "kind": "deadline",
+          "lane": "high",
+          "basis": "simulated"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "inputId": "18",
+      "releaseUs": 340000,
+      "deadlineUs": 350000,
+      "inputAtUs": 340027,
+      "wakeAtUs": 340027,
+      "sendAtUs": 340077,
+      "receiveAtUs": 340077,
+      "replyAtUs": 343536,
+      "elapsedUs": 3536,
+      "wakeUs": 0,
+      "ipcUs": 3459,
+      "workUs": 459,
+      "jitterUs": 0,
+      "transportUs": 27,
+      "queueWaitUs": 0,
+      "cancelled": false,
+      "timeout": false,
+      "missed": false,
+      "queueDepth": 0,
+      "fault": null,
+      "events": [
+        {
+          "at": 340000,
+          "kind": "release",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 340027,
+          "kind": "arrival",
+          "lane": "link",
+          "basis": "simulated"
+        },
+        {
+          "at": 340027,
+          "kind": "wake",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 340027,
+          "end": 340077,
+          "kind": "running",
+          "lane": "high",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 340077,
+          "kind": "send",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 340077,
+          "kind": "receive",
+          "lane": "low",
+          "basis": "simulated"
+        },
+        {
+          "at": 340077,
+          "kind": "priority-change",
+          "lane": "low",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 340077,
+          "end": 340536,
+          "kind": "running",
+          "lane": "low",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 340077,
+          "end": 343536,
+          "kind": "blocked",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 343536,
+          "kind": "reply",
+          "lane": "low",
+          "basis": "simulated"
+        },
+        {
+          "at": 340536,
+          "end": 352536,
+          "kind": "running",
+          "lane": "middle",
+          "basis": "simulated",
+          "detail": 11
+        },
+        {
+          "at": 350000,
+          "kind": "deadline",
+          "lane": "high",
+          "basis": "simulated"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "inputId": "19",
+      "releaseUs": 360000,
+      "deadlineUs": 370000,
+      "inputAtUs": 360023,
+      "wakeAtUs": 360023,
+      "sendAtUs": 360073,
+      "receiveAtUs": 360073,
+      "replyAtUs": 363539,
+      "elapsedUs": 3539,
+      "wakeUs": 0,
+      "ipcUs": 3466,
+      "workUs": 466,
+      "jitterUs": 0,
+      "transportUs": 23,
+      "queueWaitUs": 0,
+      "cancelled": false,
+      "timeout": false,
+      "missed": false,
+      "queueDepth": 0,
+      "fault": null,
+      "events": [
+        {
+          "at": 360000,
+          "kind": "release",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 360023,
+          "kind": "arrival",
+          "lane": "link",
+          "basis": "simulated"
+        },
+        {
+          "at": 360023,
+          "kind": "wake",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 360023,
+          "end": 360073,
+          "kind": "running",
+          "lane": "high",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 360073,
+          "kind": "send",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 360073,
+          "kind": "receive",
+          "lane": "low",
+          "basis": "simulated"
+        },
+        {
+          "at": 360073,
+          "kind": "priority-change",
+          "lane": "low",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 360073,
+          "end": 360539,
+          "kind": "running",
+          "lane": "low",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 360073,
+          "end": 363539,
+          "kind": "blocked",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 363539,
+          "kind": "reply",
+          "lane": "low",
+          "basis": "simulated"
+        },
+        {
+          "at": 360539,
+          "end": 372539,
+          "kind": "running",
+          "lane": "middle",
+          "basis": "simulated",
+          "detail": 11
+        },
+        {
+          "at": 370000,
+          "kind": "deadline",
+          "lane": "high",
+          "basis": "simulated"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "inputId": "20",
+      "releaseUs": 380000,
+      "deadlineUs": 390000,
+      "inputAtUs": 380028,
+      "wakeAtUs": 380028,
+      "sendAtUs": 380078,
+      "receiveAtUs": 380078,
+      "replyAtUs": 383545,
+      "elapsedUs": 3545,
+      "wakeUs": 0,
+      "ipcUs": 3467,
+      "workUs": 467,
+      "jitterUs": 0,
+      "transportUs": 28,
+      "queueWaitUs": 0,
+      "cancelled": false,
+      "timeout": false,
+      "missed": false,
+      "queueDepth": 0,
+      "fault": null,
+      "events": [
+        {
+          "at": 380000,
+          "kind": "release",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 380028,
+          "kind": "arrival",
+          "lane": "link",
+          "basis": "simulated"
+        },
+        {
+          "at": 380028,
+          "kind": "wake",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 380028,
+          "end": 380078,
+          "kind": "running",
+          "lane": "high",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 380078,
+          "kind": "send",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 380078,
+          "kind": "receive",
+          "lane": "low",
+          "basis": "simulated"
+        },
+        {
+          "at": 380078,
+          "kind": "priority-change",
+          "lane": "low",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 380078,
+          "end": 380545,
+          "kind": "running",
+          "lane": "low",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 380078,
+          "end": 383545,
+          "kind": "blocked",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 383545,
+          "kind": "reply",
+          "lane": "low",
+          "basis": "simulated"
+        },
+        {
+          "at": 380545,
+          "end": 392545,
+          "kind": "running",
+          "lane": "middle",
+          "basis": "simulated",
+          "detail": 11
+        },
+        {
+          "at": 390000,
+          "kind": "deadline",
+          "lane": "high",
+          "basis": "simulated"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "inputId": "21",
+      "releaseUs": 400000,
+      "deadlineUs": 410000,
+      "inputAtUs": 400039,
+      "wakeAtUs": 400039,
+      "sendAtUs": 400089,
+      "receiveAtUs": 400089,
+      "replyAtUs": 403549,
+      "elapsedUs": 3549,
+      "wakeUs": 0,
+      "ipcUs": 3460,
+      "workUs": 460,
+      "jitterUs": 0,
+      "transportUs": 39,
+      "queueWaitUs": 0,
+      "cancelled": false,
+      "timeout": false,
+      "missed": false,
+      "queueDepth": 0,
+      "fault": null,
+      "events": [
+        {
+          "at": 400000,
+          "kind": "release",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 400039,
+          "kind": "arrival",
+          "lane": "link",
+          "basis": "simulated"
+        },
+        {
+          "at": 400039,
+          "kind": "wake",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 400039,
+          "end": 400089,
+          "kind": "running",
+          "lane": "high",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 400089,
+          "kind": "send",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 400089,
+          "kind": "receive",
+          "lane": "low",
+          "basis": "simulated"
+        },
+        {
+          "at": 400089,
+          "kind": "priority-change",
+          "lane": "low",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 400089,
+          "end": 400549,
+          "kind": "running",
+          "lane": "low",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 400089,
+          "end": 403549,
+          "kind": "blocked",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 403549,
+          "kind": "reply",
+          "lane": "low",
+          "basis": "simulated"
+        },
+        {
+          "at": 400549,
+          "end": 412549,
+          "kind": "running",
+          "lane": "middle",
+          "basis": "simulated",
+          "detail": 11
+        },
+        {
+          "at": 410000,
+          "kind": "deadline",
+          "lane": "high",
+          "basis": "simulated"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "inputId": "22",
+      "releaseUs": 420000,
+      "deadlineUs": 430000,
+      "inputAtUs": 420003,
+      "wakeAtUs": 420003,
+      "sendAtUs": 420053,
+      "receiveAtUs": 420053,
+      "replyAtUs": 423507,
+      "elapsedUs": 3507,
+      "wakeUs": 0,
+      "ipcUs": 3454,
+      "workUs": 454,
+      "jitterUs": 0,
+      "transportUs": 3,
+      "queueWaitUs": 0,
+      "cancelled": false,
+      "timeout": false,
+      "missed": false,
+      "queueDepth": 0,
+      "fault": null,
+      "events": [
+        {
+          "at": 420000,
+          "kind": "release",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 420003,
+          "kind": "arrival",
+          "lane": "link",
+          "basis": "simulated"
+        },
+        {
+          "at": 420003,
+          "kind": "wake",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 420003,
+          "end": 420053,
+          "kind": "running",
+          "lane": "high",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 420053,
+          "kind": "send",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 420053,
+          "kind": "receive",
+          "lane": "low",
+          "basis": "simulated"
+        },
+        {
+          "at": 420053,
+          "kind": "priority-change",
+          "lane": "low",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 420053,
+          "end": 420507,
+          "kind": "running",
+          "lane": "low",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 420053,
+          "end": 423507,
+          "kind": "blocked",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 423507,
+          "kind": "reply",
+          "lane": "low",
+          "basis": "simulated"
+        },
+        {
+          "at": 420507,
+          "end": 432507,
+          "kind": "running",
+          "lane": "middle",
+          "basis": "simulated",
+          "detail": 11
+        },
+        {
+          "at": 430000,
+          "kind": "deadline",
+          "lane": "high",
+          "basis": "simulated"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "inputId": "23",
+      "releaseUs": 440000,
+      "deadlineUs": 450000,
+      "inputAtUs": 440017,
+      "wakeAtUs": 440017,
+      "sendAtUs": 440067,
+      "receiveAtUs": 440067,
+      "replyAtUs": 443520,
+      "elapsedUs": 3520,
+      "wakeUs": 0,
+      "ipcUs": 3453,
+      "workUs": 453,
+      "jitterUs": 0,
+      "transportUs": 17,
+      "queueWaitUs": 0,
+      "cancelled": false,
+      "timeout": false,
+      "missed": false,
+      "queueDepth": 0,
+      "fault": null,
+      "events": [
+        {
+          "at": 440000,
+          "kind": "release",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 440017,
+          "kind": "arrival",
+          "lane": "link",
+          "basis": "simulated"
+        },
+        {
+          "at": 440017,
+          "kind": "wake",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 440017,
+          "end": 440067,
+          "kind": "running",
+          "lane": "high",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 440067,
+          "kind": "send",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 440067,
+          "kind": "receive",
+          "lane": "low",
+          "basis": "simulated"
+        },
+        {
+          "at": 440067,
+          "kind": "priority-change",
+          "lane": "low",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 440067,
+          "end": 440520,
+          "kind": "running",
+          "lane": "low",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 440067,
+          "end": 443520,
+          "kind": "blocked",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 443520,
+          "kind": "reply",
+          "lane": "low",
+          "basis": "simulated"
+        },
+        {
+          "at": 440520,
+          "end": 452520,
+          "kind": "running",
+          "lane": "middle",
+          "basis": "simulated",
+          "detail": 11
+        },
+        {
+          "at": 450000,
+          "kind": "deadline",
+          "lane": "high",
+          "basis": "simulated"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "inputId": "24",
+      "releaseUs": 460000,
+      "deadlineUs": 470000,
+      "inputAtUs": 460030,
+      "wakeAtUs": 460030,
+      "sendAtUs": 460080,
+      "receiveAtUs": 460080,
+      "replyAtUs": 463544,
+      "elapsedUs": 3544,
+      "wakeUs": 0,
+      "ipcUs": 3464,
+      "workUs": 464,
+      "jitterUs": 0,
+      "transportUs": 30,
+      "queueWaitUs": 0,
+      "cancelled": false,
+      "timeout": false,
+      "missed": false,
+      "queueDepth": 0,
+      "fault": null,
+      "events": [
+        {
+          "at": 460000,
+          "kind": "release",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 460030,
+          "kind": "arrival",
+          "lane": "link",
+          "basis": "simulated"
+        },
+        {
+          "at": 460030,
+          "kind": "wake",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 460030,
+          "end": 460080,
+          "kind": "running",
+          "lane": "high",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 460080,
+          "kind": "send",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 460080,
+          "kind": "receive",
+          "lane": "low",
+          "basis": "simulated"
+        },
+        {
+          "at": 460080,
+          "kind": "priority-change",
+          "lane": "low",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 460080,
+          "end": 460544,
+          "kind": "running",
+          "lane": "low",
+          "basis": "simulated",
+          "detail": 12
+        },
+        {
+          "at": 460080,
+          "end": 463544,
+          "kind": "blocked",
+          "lane": "high",
+          "basis": "simulated"
+        },
+        {
+          "at": 463544,
+          "kind": "reply",
+          "lane": "low",
+          "basis": "simulated"
+        },
+        {
+          "at": 460544,
+          "end": 472544,
+          "kind": "running",
+          "lane": "middle",
+          "basis": "simulated",
+          "detail": 11
+        },
+        {
+          "at": 470000,
+          "kind": "deadline",
+          "lane": "high",
+          "basis": "simulated"
+        }
+      ]
+    }
+  ]
+}

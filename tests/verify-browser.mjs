@@ -1,0 +1,137 @@
+import assert from 'node:assert/strict';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { browserSession } from '../tools/chromium-session.mjs';
+
+const base = process.argv[2] ?? 'http://127.0.0.1:4170';
+const out = resolve('.local-build/browser-results');
+await mkdir(out, { recursive: true });
+const browser = await browserSession();
+const { evaluate, until, click, navigate, size, screenshot } = browser;
+const capture = async name => writeFile(resolve(out, `${name}.png`), await screenshot());
+const tests = [];
+const errors = [];
+browser.on('Runtime.exceptionThrown', message => errors.push(message.exceptionDetails.text));
+try {
+  await size(1920, 1080);
+  await navigate(base);
+  await until('document.getElementById("nativeRun") && !document.getElementById("nativeRun").disabled && !document.getElementById("nativeControls").hidden');
+  await capture('rc2-cover');
+  await click('openSdk'); await capture('rc2-sdk');
+  await click('sdkSensor');
+  await until('document.getElementById("source").textContent.includes("IMPORTED DATA")');
+  assert.match(await evaluate('document.getElementById("cases").textContent'), /15\/120/);
+  await capture('rc2-sdk-comparison');
+  await click('guidedTrace');
+  assert.match(await evaluate('document.getElementById("sampleNumber").value'), /input-8/);
+  await capture('rc2-sdk-timeline');
+  await click('openSdk'); await click('sdkIpc');
+  await until('document.getElementById("cases").textContent.includes("36/36")');
+  await capture('rc2-sdk-ipc');
+  await evaluate('document.getElementById("nativeCount").value = "24"');
+  await click('nativeRun');
+  await until('document.getElementById("source").textContent.includes("LIVE QNX")');
+  await click('guidedTrace');
+  assert.match(await evaluate('document.getElementById("sampleNumber").value'), /probe-/);
+  await capture('live-timeline');
+  await click('guidedDoctor');
+  assert.ok(await evaluate('document.getElementById("findings").children.length'));
+  await capture('live-doctor');
+  await click('guidedSave'); await click('guidedGate'); await capture('live-gate');
+  await until('document.getElementById("nativeRecovery").disabled === false');
+  await click('nativeRecovery');
+  await until('document.getElementById("recoveryResult").textContent.includes("reply-resumed")');
+  await evaluate('document.getElementById("recoveryTitle").scrollIntoView({block:"start"})');
+  await capture('live-recovery');
+  await click('playArena');
+  await until('!document.getElementById("relay")?.hidden && document.getElementById("race-start")?.disabled === false');
+  assert.match(await evaluate('document.getElementById("arena-source").textContent'), /live qnx/i);
+  await capture('live-arena');
+  const match = await evaluate(`fetch('/api/game/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({match:{mode:'relay',difficulty:'expert',seconds:60}})}).then(r=>r.json())`);
+  assert.equal(match.durationUs, 60_000_000);
+  assert.equal(match.cues, 19);
+  const end = await evaluate(`fetch('/api/game/stop',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({matchId:${JSON.stringify(match.matchId)}})}).then(r=>r.json())`);
+  assert.equal(end.count, 0);
+  tests.push('Live browser: QNX A/B, input ID, Doctor, baseline, quality gate, Recovery and native arena.');
+  const offline = pathToFileURL(resolve(process.argv[3] ?? 'public-demo/Open-Offline-Demo.html')).href;
+  for (const [w, h, mobile] of [[1920, 1080, false], [1280, 720, false], [1366,768,false], [390, 844, true], [844, 390, true]]) {
+    await size(w, h, mobile);
+    await navigate(offline + `?profile=${w}`);
+    await until('document.getElementById("cases")?.children.length === 2');
+    assert.equal(await evaluate('document.querySelector("#nativeControls").hidden'), true);
+    for (const view of ['lab', 'sdk', 'twin', 'exhibit', 'demo']) {
+      await click(view + 'Tab');
+      assert.equal(await evaluate(`document.getElementById('${view}View').hidden`), false);
+      assert.ok(await evaluate('document.documentElement.scrollWidth <= innerWidth + 2'), `${w}x${h} overflow in ${view}`);
+      if (view === 'lab' || view === 'exhibit') await capture(`${w}-${h}-${view}`);
+    }
+    await click('language');
+    assert.equal(await evaluate('document.documentElement.lang'), 'ja');
+    await click('sdkTab');
+    assert.ok(await evaluate('document.documentElement.scrollWidth <= innerWidth + 2'), `${w}x${h} Japanese SDK overflow`);
+    await capture(`${w}-${h}-sdk-ja`);
+    await click('sdkSensor');
+    await until('document.getElementById("source").textContent.includes("IMPORTED DATA")');
+    await click('recordedHeatmap');
+    await until('document.getElementById("heatmapGrid").querySelectorAll("[data-cell=ready]").length === 6');
+    if (w === 1920) {
+      await evaluate('document.getElementById("heatmapGrid").scrollIntoView({block:"center"})');
+      await capture('rc2-heatmap-ja');
+      await click('twinTab');
+      await click('conveyorType');
+      await capture('rc2-learning-ja');
+      await click('demoTab');
+      await capture('rc2-judge-ja');
+      await click('demoStart');
+      await until('document.getElementById("demoProgress").value > 0');
+      await click('demoPause');
+      assert.equal(await evaluate('document.getElementById("demoPause").textContent'), '再開');
+      await click('demoSkip');
+      assert.match(await evaluate('document.getElementById("stepBadge").textContent'), /^02/);
+      await click('demoPause');
+      await until('document.getElementById("demoProgress").value > 9');
+      await click('demoStop');
+      assert.match(await evaluate('document.getElementById("stepBadge").textContent'), /^01/);
+      await click('demoStart');
+      await until('document.getElementById("demoProgress").value > 0');
+      await click('demoStop');
+    }
+    await click('labTab'); await click('recordedRun');
+    await until('document.getElementById("source").textContent.includes("RECORDED QNX")');
+    tests.push(`${w}×${h}: static lab, twins, arena, judge demo, Japanese UI and recorded native evidence.`);
+  }
+  const report = pathToFileURL(resolve(process.argv[4] ?? '.local-build/sdk-verified/sdk-sensor-pair-report-en.html')).href;
+  await size(1280, 720);
+  for (const lang of ['en','ja']) {
+    await navigate(new URL('docs/codelab-' + lang + '.html', offline).href);
+    await until('document.getElementById("lesson-10")');
+    assert.equal(await evaluate('document.documentElement.lang'),lang);
+    assert.equal(await evaluate('document.querySelectorAll("article h2").length'),10);
+    await capture('rc2-codelab-' + lang);
+  }
+  tests.push('Both offline Codelabs render all ten chapters.');
+  await navigate(report);
+  await until('document.title === "Deadline Lens report"');
+  const pdf = await browser.call('Page.printToPDF', { preferCSSPageSize:true });
+  assert.ok(Buffer.from(pdf.data,'base64').subarray(0, 4).equals(Buffer.from('%PDF')));
+  await capture('rc2-report-a4-source');
+  await writeFile(resolve(out,'qa-report-a4.pdf'),Buffer.from(pdf.data,'base64'));
+  await navigate(base + '/REVIEW.html');
+  await until('document.querySelector("video")?.readyState >= 1');
+  const playback = await evaluate(`(async () => {
+    const player = document.querySelector('video');
+    player.muted = true;
+    await player.play();
+    await new Promise(resolve => setTimeout(resolve,600));
+    player.pause();
+    return { seconds: player.duration, played: player.currentTime, captionLanguages: Array.from(player.textTracks, track => track.language) };
+  })()`);
+  assert.ok(playback.seconds >= 90 && playback.seconds < 150);
+  assert.ok(playback.played > 0);
+  assert.deepEqual(playback.captionLanguages,['en','ja']);
+  tests.push('Review opens the RC2 video, plays frames and exposes English and Japanese caption tracks.');
+  assert.deepEqual(errors, []);
+  await writeFile(resolve(out, 'browser-qa.json'), JSON.stringify({ tests, errors }, null, 2) + '\n');
+  console.log(tests.join('\n'));
+} finally { browser.close(); }

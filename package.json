@@ -1,0 +1,1 @@
+{"name":"deadline-lens","version":"0.3.0-rc.2","private":true,"type":"module","engines":{"node":">=22"},"scripts":{"start":"node tools/start-live.mjs","preview":"node tools/serve.mjs","build:static":"node tools/build-static.mjs","test":"node --test tests/*.test.mjs native/tests/core.test.mjs"}}
