@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QNX 8.0で処理期限の超過を発見し、改善してみよう</title><link rel="stylesheet" href="../styles.css"></head>
+<body><main class="codelab-page">
+<header class="panel"><p><a href="../index.html">Deadline Lensを開く</a> · <a href="./codelab-en.html" hreflang="en">English</a></p><h1>QNX 8.0で処理期限の超過を発見し、改善してみよう</h1><nav aria-label="レッスン一覧"><ol><li><a href="#lesson-1">期限を決める（3分・ブラウザ）</a></li><li><a href="#lesson-2">QNXをビルドして起動する（5分・SDK）</a></li><li><a href="#lesson-3">周期センサーを実行する（5分・SDK／記録）</a></li><li><a href="#lesson-4">SDKで計測する（5分・SDK／記録）</a></li><li><a href="#lesson-5">負荷を加える（4分・SDK／記録）</a></li><li><a href="#lesson-6">1件の入力を診断する（4分・ブラウザ）</a></li><li><a href="#lesson-7">対策を比較する（4分・SDK／記録）</a></li><li><a href="#lesson-8">性能回帰を判定する（5分・Node.js）</a></li><li><a href="#lesson-9">専用子サーバーを復旧する（4分・SDK／記録）</a></li><li><a href="#lesson-10">自分のアプリで測る（6分・SDK／記録）</a></li></ol></nav></header>
+<article class="panel"><p>Created by Kato / 果糖。目安45分。記録版はブラウザだけで学べます。実験版はWindows、Node.js 22、QNX SDP 8.0、x86-64向けQEMUを使います。下記の数値は実測例です。再試行では変動します。</p>
+<h2 id="lesson-1">1. 期限を決める（3分・ブラウザ）</h2>
+<p><strong>目標・図解</strong>　<code>リリース予定 → 起床 → 処理 → 応答</code> に期限の線を引き、平均速度と締切の違いを説明します。</p>
+<p><strong>操作</strong>　開発ラボで保存済みQNXの比較を開きます。10 msの比較を見て、継承条件にも残った超過の最大遅延を確認します。出所が模擬なら実測を開き直します。<strong>確認問題</strong>　平均値だけでは見逃す現象は何ですか。</p>
+<h2 id="lesson-2">2. QNXをビルドして起動する（5分・SDK）</h2>
+<p><strong>目標・図解</strong>　<code>WindowsのNode → qccとmkifs → QEMU → シリアル接続</code> を確認します。<a href="../SETUP.md">起動手順</a>と <code>native/scripts/build-qnx-lab.cmd</code> を読みます。</p>
+<pre><code>node tools/start-live.mjs --sdp 'D:/path/qnx800' --qemu 'D:/path/qemu' --port 4197</code></pre>
+<p><code>http://127.0.0.1:4197/api/status</code> で <code>ready</code>、<code>8.0.0</code>、<code>x86pc</code> を確認します。ポート競合時は別の番号を使い、ライセンスエラー時はQNXの配置済みライセンスを確認します。<strong>確認問題</strong>　標本の時刻を測るのはどちらのOSですか。</p>
+<h2 id="lesson-3">3. 周期センサーを実行する（5分・SDK／記録）</h2>
+<p><strong>目標・図解</strong>　<code>予定時刻 → 実際の開始 → 終了</code> を対応付けます。<code>sdk/examples/periodic_sensor.c</code> で絶対時刻指定のスリープを確認します。</p>
+<pre><code>node tools/run-sdk-examples.mjs --sdp 'D:/path/qnx800' --qemu 'D:/path/qemu' --out .local-build/codelab-guest</code></pre>
+<p>両方の実行順を試し、<code>sensor-idle-a.json</code> などを受け取ります。無負荷の実測は1回目0/120、2回目1/120。出力先に同名ファイルがある場合は新規フォルダを指定します。<strong>確認問題</strong>　1件の処理が周期を超えると次の予定時刻はどうなりますか。</p>
+<h2 id="lesson-4">4. SDKで計測する（5分・SDK／記録）</h2>
+<p><strong>目標・図解</strong>　<code>入力ID → 固定容量RAM → 終了後JSON → インポート</code>。<a href="instrumentation.md">SDKガイド</a>と <code>deadline_lens.h</code> を読み、Analyze Your Appからサンプルを開きます。</p>
+<p>周期処理にはIPCの値がなくても、処理と起床の値があります。意図的に容量を超えた <code>cpp-overflow.json</code> を開くと判定不能が残ります。値が空欄なら無理に0として扱いません。<strong>確認問題</strong>　バッファを上書きせず欠落数を数える理由は何ですか。</p>
+<h2 id="lesson-5">5. 負荷を加える（4分・SDK／記録）</h2>
+<p><strong>目標・図解</strong>　<code>クライアント12 → サーバー10</code> の間に、優先度11の負荷を入れたときの待ちを追います。<code>sdk/examples/ipc_control.c</code> を読み、開発ラボの12 ms負荷または保存済みIPCサービスの比較を使用します。</p>
+<p>独立IPC実測は10 ms期限で36/36→0/36でした。ライブとインポートの出所を見分け、値が異なる場合は実験を繰り返します。<strong>確認問題</strong>　受信側の動作を待たせる優先度はどれですか。</p>
+<h2 id="lesson-6">6. 1件の入力を診断する（4分・ブラウザ）</h2>
+<p><strong>目標・図解</strong>　<code>Doctorの根拠 → 入力ID → MicroscopeのA/B</code> をたどります。センサー比較の根拠ボタンから、負荷が加わる入力8を開きます。負荷側の処理p99は12.021 msでした。</p>
+<p>拡大とコマ送りで予定点とアプリ実測点を確認します。周期センサーのIPC欄が空なら処理と起床を読みます。<strong>確認問題</strong>　カーネル内の実行を断定するには何が必要ですか。</p>
+<h2 id="lesson-7">7. 対策を比較する（4分・SDK／記録）</h2>
+<p><strong>目標・図解</strong>　<code>環境・処理・入力列を固定 → 継承設定だけ変更 → 超過とIPCを比較</code>。同じ入力IDを両条件で開きます。</p>
+<p>独立IPCのp99は13.112→0.343 msです。各36標本のp99は最大値です。過去の2入力リレーではIPCが短縮しても両条件で期限超過が残っています。条件不一致では、時計、期限、負荷、環境の順に確認します。<strong>確認問題</strong>　IPCだけ改善しても超過が残るのはなぜですか。</p>
+<h2 id="lesson-8">8. 性能回帰を判定する（5分・Node.js）</h2>
+<p><strong>目標・図解</strong>　<code>基準＋同条件の候補＋性能予算 → 終了コードとJUnit</code>。ゲスト出力を解析して実行します。</p>
+<pre><code>node tools/analyze-sdk-examples.mjs .local-build/codelab-guest .local-build/codelab-analysis
+node tools/cli.mjs gate .local-build/codelab-analysis/sdk-baseline.json .local-build/codelab-analysis/sdk-candidate.json --policy .local-build/codelab-analysis/sdk-periodic-policy.json --format junit
+node tools/cli.mjs capsule-open .local-build/codelab-analysis/sdk-sensor-pair-capsule.json --format html</code></pre>
+<p>保存済みの同条件試験は超過を検出して終了コード2です。条件不一致は3、同条件で不足がある記録は4です。ハッシュ不一致時は元のバイト列を確認します。<strong>確認問題</strong>　Capsuleの再分析と新規計測の違いは何ですか。</p>
+<h2 id="lesson-9">9. 専用子サーバーを復旧する（4分・SDK／記録）</h2>
+<p><strong>目標・図解</strong>　<code>停止 → タイムアウト → 検出 → 子の終了 → 再起動 → 再接続 → 正常応答</code>。Recovery Labで実測または記録を開きます。ソースは <code>qnx-draft/recovery_lab.c</code> です。</p>
+<p>QNXのパルスと応答タイムアウト、再接続後の最初の返信を確認します。ビジーなら実験やゲームが終わるまで待ちます。<strong>確認問題</strong>　復旧時間の起点と終点はどれですか。</p>
+<h2 id="lesson-10">10. 自分のアプリで測る（6分・SDK／記録）</h2>
+<p><strong>目標・図解</strong>　<code>自作コード → 期限超過 → 証拠 → 改善判断</code>。期限を定義できるタスクを選び、ヘッダーとライブラリを組み込みます。同じ時計と入力IDで無負荷を測り、条件を1つだけ変え、両方の生ログを保存します。</p>
+<p>教材では同じ計測データでロボット・搬送を図解できます。実機を評価するときは対象機で再計測し、キャプチャ容量が足りなければ時間を短くするか事前確保を増やします。<strong>確認問題</strong>　別の開発者が構成を再現するために何を添付しますか。</p></article>
+</main></body></html>

@@ -1,0 +1,69 @@
+1
+00:00:00,000 --> 00:00:05,577
+Fast is not enough. Every deadline matters.
+Reproduce timing failures on QNX before they ship.
+
+2
+00:00:05,577 --> 00:00:09,685
+QNX 8.0 runs in QEMU. The host replays identical inputs with two IPC channel policies.
+
+3
+00:00:09,685 --> 00:00:18,209
+A bounded 12 ms competing workload can delay a 10 ms deadline. These are live guest measurements.
+
+4
+00:00:18,209 --> 00:00:22,918
+Deadline Doctor links observations to an input. Wake delays can remain even when IPC improves.
+
+5
+00:00:22,918 --> 00:00:29,730
+Time Microscope lines up the same input. The scale is based on the guest clock.
+
+6
+00:00:29,730 --> 00:00:34,450
+The short run can diagnose a miss. A p99 release gate needs enough samples.
+
+7
+00:00:34,450 --> 00:00:39,267
+Analyze Your App supports independent QNX applications using the Deadline Lens C/C++ instrumentation library.
+
+8
+00:00:39,267 --> 00:00:43,975
+Record to a fixed buffer. Export JSON after the measured work is over.
+
+9
+00:00:43,975 --> 00:00:50,926
+Import data from an independently built periodic sensor that ran on QNX 8.0.
+
+10
+00:00:50,926 --> 00:00:56,828
+The sensor comparison found 0 of 120 misses without added CPU work and 15 of 120 with the workload.
+
+11
+00:00:56,828 --> 00:01:02,956
+The second independent example uses native MsgSend, MsgReceive and MsgReply. Inspect its matched policies.
+
+12
+00:01:02,956 --> 00:01:09,210
+The same-condition sensor regression gate flagged a residual deadline miss. Reports and Capsules keep the evidence.
+
+13
+00:01:09,210 --> 00:01:11,277
+Sports Arena turns guest timing into a relay. A and L are the two player controls.
+
+14
+00:01:11,277 --> 00:01:20,894
+Scripted inputs demonstrate actual QNX scoring. Player cue error and guest delays are separate.
+
+15
+00:01:20,894 --> 00:01:26,906
+Replay My Race keeps the input IDs for a matched experiment. The report separates skill from IPC and wake time.
+
+16
+00:01:26,906 --> 00:01:44,423
+Replay the race input under both IPC policies and follow its input ID in the lab.
+
+17
+00:01:44,423 --> 00:01:49,846
+Reproduce the experiments with the bilingual Codelab.
+Created by Kato / 果糖
